@@ -102,4 +102,59 @@ class CarteDuJourTable extends Table
             ])
             ->orderBy(['Plats.nom' => 'ASC']);
     }
+
+    /**
+     * Reconstruit les lignes disponibles du jour et le total à partir d'un panier en session.
+     *
+     * @param array<int|string, int> $panier Panier brut [plat_id => quantite].
+     * @return array{
+     *     lignes: array<int, array{plat: \App\Model\Entity\Plat, quantite: int, prixUnitaire: float, sousTotal: float}>,
+     *     total: float,
+     *     panierNettoye: array<int, int>
+     * }
+     */
+    public function preparerLignesDepuisPanier(array $panier): array
+    {
+        if ($panier === []) {
+            return ['lignes' => [], 'total' => 0.0, 'panierNettoye' => []];
+        }
+
+        $platIds = array_map('intval', array_keys($panier));
+        $disponibles = $this->find('duJour')
+            ->where([
+                'CarteDuJour.plat_id IN' => $platIds,
+                'CarteDuJour.epuise' => false,
+            ])
+            ->all();
+
+        $lignes = [];
+        $panierNettoye = [];
+        $total = 0.0;
+
+        foreach ($disponibles as $ligneCarte) {
+            $plat = $ligneCarte->plat;
+            $quantite = max(0, (int)($panier[$plat->id] ?? 0));
+            if ($quantite <= 0) {
+                continue;
+            }
+
+            $prixUnitaire = (float)$plat->prix;
+            $sousTotal = round($prixUnitaire * $quantite, 2);
+            $total = round($total + $sousTotal, 2);
+            $panierNettoye[$plat->id] = $quantite;
+
+            $lignes[] = [
+                'plat' => $plat,
+                'quantite' => $quantite,
+                'prixUnitaire' => $prixUnitaire,
+                'sousTotal' => $sousTotal,
+            ];
+        }
+
+        return [
+            'lignes' => $lignes,
+            'total' => $total,
+            'panierNettoye' => $panierNettoye,
+        ];
+    }
 }

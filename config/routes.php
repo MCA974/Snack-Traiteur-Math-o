@@ -73,6 +73,14 @@ return function (RouteBuilder $routes): void {
             ->setPatterns(['id' => '[0-9]+']);
 
         /*
+         * Validation et confirmation de commande client (US7, US8).
+         */
+        $builder->connect('/commandes/passer', ['controller' => 'Commandes', 'action' => 'add']);
+        $builder->connect('/commandes/confirmation/{id}', ['controller' => 'Commandes', 'action' => 'confirmation'])
+            ->setPass(['id'])
+            ->setPatterns(['id' => '[0-9]+']);
+
+        /*
          * ...and connect the rest of 'Pages' controller's URLs.
          */
         $builder->connect('/pages/*', 'Pages::display');

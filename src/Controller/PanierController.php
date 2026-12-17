@@ -24,36 +24,14 @@ class PanierController extends AppController
         $total = 0.0;
 
         if ($panier !== []) {
-            $platIds = array_map('intval', array_keys($panier));
+            /** @var \App\Model\Table\CarteDuJourTable $carteDuJourTable */
             $carteDuJourTable = $this->fetchTable('CarteDuJour');
-            $disponibles = $carteDuJourTable->find('duJour')
-                ->where([
-                    'CarteDuJour.plat_id IN' => $platIds,
-                    'CarteDuJour.epuise' => false,
-                ])
-                ->all();
+            $resultat = $carteDuJourTable->preparerLignesDepuisPanier($panier);
+            $lignesPanier = $resultat['lignes'];
+            $total = $resultat['total'];
 
-            $panierNettoye = [];
-            foreach ($disponibles as $ligneCarte) {
-                $plat = $ligneCarte->plat;
-                $quantite = max(0, (int)($panier[$plat->id] ?? 0));
-                if ($quantite <= 0) {
-                    continue;
-                }
-
-                $sousTotal = round((float)$plat->prix * $quantite, 2);
-                $total = round($total + $sousTotal, 2);
-                $panierNettoye[$plat->id] = $quantite;
-
-                $lignesPanier[] = [
-                    'plat' => $plat,
-                    'quantite' => $quantite,
-                    'sousTotal' => $sousTotal,
-                ];
-            }
-
-            if (count($panierNettoye) !== count($panier)) {
-                $session->write('Panier', $panierNettoye);
+            if (count($resultat['panierNettoye']) !== count($panier)) {
+                $session->write('Panier', $resultat['panierNettoye']);
                 $this->Flash->info('Votre panier a été mis à jour selon la disponibilité du jour.');
             }
         }

@@ -116,6 +116,9 @@ $nbArticles = $panierCount ?? 0;
                 Paiement uniquement en espèces au retrait sur place.
             </p>
             <div class="panier-actions">
+                <?= $this->Html->link('Valider ma commande →', ['controller' => 'Commandes', 'action' => 'add'], [
+                    'class' => 'btn-primary btn-block',
+                ]) ?>
                 <?= $this->Html->link('← Ajouter d\'autres plats', ['controller' => 'Plats', 'action' => 'index'], [
                     'class' => 'btn-secondary btn-block',
                 ]) ?>
