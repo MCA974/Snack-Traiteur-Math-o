@@ -40,6 +40,14 @@ class PlatsControllerTest extends TestCase
         $this->assertResponseContains('Cari poulet &amp; grains');
         $this->assertResponseContains('Boucané pomme de terre');
         $this->assertResponseContains('3 plats disponibles');
+        $this->assertResponseContains('Allergènes présents :');
+        $this->assertResponseContains('Aucun allergène déclaré');
+
+        $body = (string)$this->_response?->getBody();
+        $this->assertLessThan(
+            strpos($body, '+ Ajouter'),
+            strpos($body, 'Allergènes présents :'),
+        );
 
         // Le 4e plat (au_menu = false aujourd'hui / true hier) ne doit pas apparaître
         $this->assertResponseNotContains('Cabri massalé');

@@ -68,6 +68,18 @@ $nbArticlesPanier = $panierCount ?? 0;
                         </div>
                     </a>
 
+                    <div class="payet-card-allergens-strip">
+                        <span class="material-symbols-outlined" aria-hidden="true">warning</span>
+                        <span>Allergènes présents :</span>
+                        <?php if ($allergenes !== []) : ?>
+                            <?php foreach ($allergenes as $allergene) : ?>
+                                <span class="payet-chip-mini"><?= h((string)$allergene) ?></span>
+                            <?php endforeach; ?>
+                        <?php else : ?>
+                            <span class="payet-allergens-empty">Aucun allergène déclaré</span>
+                        <?php endif; ?>
+                    </div>
+
                     <div class="payet-card-actions">
                         <?= $this->Form->postButton(
                             '+ Ajouter',
@@ -75,16 +87,6 @@ $nbArticlesPanier = $panierCount ?? 0;
                             ['class' => 'payet-btn-primary payet-btn-block'],
                         ) ?>
                     </div>
-
-                    <?php if ($allergenes !== []) : ?>
-                        <div class="payet-card-allergens-strip">
-                            <span class="material-symbols-outlined" aria-hidden="true">warning</span>
-                            <span>Allergènes :</span>
-                            <?php foreach ($allergenes as $allergene) : ?>
-                                <span class="payet-chip-mini"><?= h((string)$allergene) ?></span>
-                            <?php endforeach; ?>
-                        </div>
-                    <?php endif; ?>
                 </article>
             <?php endforeach; ?>
         </div>
