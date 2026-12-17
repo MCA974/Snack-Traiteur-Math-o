@@ -4,12 +4,16 @@
  *
  * @var \App\View\AppView $this
  * @var \App\Model\Entity\Plat $plat
+ * @var bool|null $auMenuAujourdHui
+ * @var bool|null $estEpuise
  */
 
 $this->assign('title', $plat->nom);
 
 $imagePath = !empty($plat->photo) ? 'plats/' . $plat->photo : 'plat-defaut.svg';
 $allergenes = is_array($plat->allergenes) ? $plat->allergenes : [];
+$auMenu = $auMenuAujourdHui ?? true;
+$epuise = $estEpuise ?? false;
 ?>
 
 <nav class="payet-subnav" aria-label="Navigation de la fiche plat">
@@ -19,12 +23,15 @@ $allergenes = is_array($plat->allergenes) ? $plat->allergenes : [];
     </a>
 </nav>
 
-<article class="payet-detail-card">
+<article class="payet-detail-card<?= $epuise ? ' payet-card-soldout' : '' ?>">
     <div class="payet-detail-media">
         <?= $this->Html->image($imagePath, [
             'alt' => h($plat->nom),
             'class' => 'payet-detail-img',
         ]) ?>
+        <?php if ($epuise) : ?>
+            <span class="payet-badge-soldout payet-soldout-overlay">Épuisé</span>
+        <?php endif; ?>
     </div>
 
     <div class="payet-detail-content">
@@ -74,14 +81,24 @@ $allergenes = is_array($plat->allergenes) ? $plat->allergenes : [];
         </section>
 
         <div class="payet-detail-actions">
-            <?= $this->Form->postButton(
-                sprintf('Ajouter au panier • %s €', number_format((float)$plat->prix, 2, ',', ' ')),
-                ['controller' => 'Panier', 'action' => 'ajouter', $plat->id],
-                [
-                    'data' => ['redirect' => 'panier'],
-                    'class' => 'payet-btn-primary payet-btn-block tabular-nums',
-                ],
-            ) ?>
+            <?php if ($epuise) : ?>
+                <button type="button" class="payet-btn-disabled payet-btn-block" disabled>
+                    Épuisé — indisponible aujourd'hui
+                </button>
+            <?php elseif (!$auMenu) : ?>
+                <button type="button" class="payet-btn-disabled payet-btn-block" disabled>
+                    Non proposé à la carte aujourd'hui
+                </button>
+            <?php else : ?>
+                <?= $this->Form->postButton(
+                    sprintf('Ajouter au panier • %s €', number_format((float)$plat->prix, 2, ',', ' ')),
+                    ['controller' => 'Panier', 'action' => 'ajouter', $plat->id],
+                    [
+                        'data' => ['redirect' => 'panier'],
+                        'class' => 'payet-btn-primary payet-btn-block tabular-nums',
+                    ],
+                ) ?>
+            <?php endif; ?>
             <?= $this->Html->link('Retour à la carte', ['controller' => 'Plats', 'action' => 'index'], [
                 'class' => 'payet-btn-secondary payet-btn-block',
             ]) ?>

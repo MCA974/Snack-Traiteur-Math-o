@@ -9,6 +9,12 @@
 
 $this->assign('title', 'Carte du jour');
 $nbPlats = $platsDuJour->count();
+$nbDisponibles = 0;
+foreach ($platsDuJour as $ligne) {
+    if (!$ligne->epuise) {
+        $nbDisponibles++;
+    }
+}
 $nbArticlesPanier = $panierCount ?? 0;
 ?>
 
@@ -25,7 +31,7 @@ $nbArticlesPanier = $panierCount ?? 0;
         <h1 class="font-headline-lg">La carte du jour</h1>
         <?php if ($nbPlats > 0) : ?>
             <span class="payet-count-label tabular-nums">
-                <?= h((string)$nbPlats) ?> <?= $nbPlats > 1 ? 'plats disponibles' : 'plat disponible' ?>
+                <?= h((string)$nbDisponibles) ?> <?= $nbDisponibles > 1 ? 'plats disponibles' : 'plat disponible' ?>
             </span>
         <?php endif; ?>
     </div>
@@ -40,10 +46,11 @@ $nbArticlesPanier = $panierCount ?? 0;
             <?php foreach ($platsDuJour as $ligneCarte) : ?>
                 <?php
                 $plat = $ligneCarte->plat;
+                $estEpuise = (bool)$ligneCarte->epuise;
                 $imagePath = !empty($plat->photo) ? 'plats/' . $plat->photo : 'plat-defaut.svg';
                 $allergenes = is_array($plat->allergenes) ? $plat->allergenes : [];
                 ?>
-                <article class="payet-card payet-card-interactive">
+                <article class="payet-card <?= $estEpuise ? 'payet-card-soldout' : 'payet-card-interactive' ?>">
                     <a
                         class="payet-card-link"
                         href="<?= $this->Url->build(['controller' => 'Plats', 'action' => 'view', $plat->id]) ?>"
@@ -54,6 +61,9 @@ $nbArticlesPanier = $panierCount ?? 0;
                                 'class' => 'payet-card-img',
                                 'loading' => 'lazy',
                             ]) ?>
+                            <?php if ($estEpuise) : ?>
+                                <span class="payet-badge-soldout payet-soldout-overlay">Épuisé</span>
+                            <?php endif; ?>
                         </div>
                         <div class="payet-card-body">
                             <div class="payet-card-top">
@@ -81,11 +91,17 @@ $nbArticlesPanier = $panierCount ?? 0;
                     </div>
 
                     <div class="payet-card-actions">
-                        <?= $this->Form->postButton(
-                            '+ Ajouter',
-                            ['controller' => 'Panier', 'action' => 'ajouter', $plat->id],
-                            ['class' => 'payet-btn-primary payet-btn-block'],
-                        ) ?>
+                        <?php if ($estEpuise) : ?>
+                            <button type="button" class="payet-btn-disabled payet-btn-block" disabled>
+                                Épuisé
+                            </button>
+                        <?php else : ?>
+                            <?= $this->Form->postButton(
+                                '+ Ajouter',
+                                ['controller' => 'Panier', 'action' => 'ajouter', $plat->id],
+                                ['class' => 'payet-btn-primary payet-btn-block'],
+                            ) ?>
+                        <?php endif; ?>
                     </div>
                 </article>
             <?php endforeach; ?>

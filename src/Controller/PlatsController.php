@@ -66,7 +66,16 @@ class PlatsController extends AppController
 
         $plat = $this->Plats->get((int)$id);
 
-        $this->set(compact('plat'));
+        /** @var \App\Model\Table\CarteDuJourTable $carteDuJourTable */
+        $carteDuJourTable = $this->fetchTable('CarteDuJour');
+        $ligneCarte = $carteDuJourTable->find('duJour')
+            ->where(['CarteDuJour.plat_id' => $plat->id])
+            ->first();
+
+        $auMenuAujourdHui = $ligneCarte !== null;
+        $estEpuise = $ligneCarte !== null && $ligneCarte->epuise;
+
+        $this->set(compact('plat', 'auMenuAujourdHui', 'estEpuise'));
     }
 
     /**

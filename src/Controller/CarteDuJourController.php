@@ -77,6 +77,9 @@ class CarteDuJourController extends AppController
             ]);
         } else {
             $ligne->au_menu = !$ligne->au_menu;
+            if (!$ligne->au_menu) {
+                $ligne->epuise = false;
+            }
         }
 
         if ($this->CarteDuJour->save($ligne)) {
@@ -84,6 +87,51 @@ class CarteDuJourController extends AppController
             $this->Flash->success(sprintf('« %s » %s.', $plat->nom, $etatTexte));
         } else {
             $this->Flash->error('Impossible de mettre à jour la carte du jour.');
+        }
+
+        return $this->redirect(['action' => 'index']);
+    }
+
+    /**
+     * Marque un plat du jour comme épuisé ou à nouveau disponible (US15).
+     *
+     * @param string|null $id Identifiant du plat.
+     * @return \Cake\Http\Response|null
+     */
+    public function epuiser(?string $id = null): ?Response
+    {
+        $this->request->allowMethod(['post']);
+
+        if ($id === null || !ctype_digit($id)) {
+            $this->Flash->error('Plat introuvable.');
+
+            return $this->redirect(['action' => 'index']);
+        }
+
+        $platId = (int)$id;
+        $aujourdHui = (new DateTimeImmutable('now', new DateTimeZone('Indian/Reunion')))->format('Y-m-d');
+        $ligne = $this->CarteDuJour
+            ->find()
+            ->contain(['Plats'])
+            ->where([
+                'CarteDuJour.date_carte' => $aujourdHui,
+                'CarteDuJour.plat_id' => $platId,
+                'CarteDuJour.au_menu' => true,
+            ])
+            ->first();
+
+        if ($ligne === null) {
+            $this->Flash->error("Ce plat doit d'abord être au menu aujourd'hui.");
+
+            return $this->redirect(['action' => 'index']);
+        }
+
+        $ligne->epuise = !$ligne->epuise;
+        if ($this->CarteDuJour->save($ligne)) {
+            $etatTexte = $ligne->epuise ? 'marqué comme épuisé' : 'remis en stock';
+            $this->Flash->success(sprintf('« %s » %s.', $ligne->plat->nom, $etatTexte));
+        } else {
+            $this->Flash->error('Impossible de modifier la disponibilité de ce plat.');
         }
 
         return $this->redirect(['action' => 'index']);

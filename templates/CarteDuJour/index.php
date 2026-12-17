@@ -42,9 +42,10 @@ $nbPlats = $plats->count();
                 <?php
                 $ligne = $lignesDuJour[$plat->id] ?? null;
                 $auMenu = $ligne !== null && $ligne->au_menu;
+                $estEpuise = $auMenu && $ligne->epuise;
                 $imagePath = !empty($plat->photo) ? 'plats/' . $plat->photo : 'plat-defaut.svg';
                 ?>
-                <article class="payet-card payet-menu-row-card<?= $auMenu ? ' is-active' : '' ?>">
+                <article class="payet-card payet-menu-row-card<?= $auMenu ? ' is-active' : '' ?><?= $estEpuise ? ' payet-card-soldout' : '' ?>">
                     <div class="payet-menu-row-main">
                         <div class="payet-cart-thumb">
                             <?= $this->Html->image($imagePath, [
@@ -71,13 +72,28 @@ $nbPlats = $plats->count();
 
                     <div class="payet-menu-row-toggle">
                         <span class="font-label-lg">
-                            <?= $auMenu ? "Au menu aujourd'hui" : "Hors carte aujourd'hui" ?>
+                            <?php if ($estEpuise) : ?>
+                                Épuisé aujourd'hui
+                            <?php elseif ($auMenu) : ?>
+                                Au menu aujourd'hui
+                            <?php else : ?>
+                                Hors carte aujourd'hui
+                            <?php endif; ?>
                         </span>
-                        <?= $this->Form->postButton(
-                            $auMenu ? 'Retirer du menu' : 'Mettre au menu',
-                            ['controller' => 'CarteDuJour', 'action' => 'basculer', $plat->id],
-                            ['class' => $auMenu ? 'payet-toggle-pill is-on' : 'payet-toggle-pill is-off'],
-                        ) ?>
+                        <div class="payet-menu-actions">
+                            <?php if ($auMenu) : ?>
+                                <?= $this->Form->postButton(
+                                    $estEpuise ? 'Remettre en stock' : 'Épuisé',
+                                    ['controller' => 'CarteDuJour', 'action' => 'epuiser', $plat->id],
+                                    ['class' => $estEpuise ? 'payet-toggle-pill is-soldout' : 'payet-toggle-pill is-off'],
+                                ) ?>
+                            <?php endif; ?>
+                            <?= $this->Form->postButton(
+                                $auMenu ? 'Retirer du menu' : 'Mettre au menu',
+                                ['controller' => 'CarteDuJour', 'action' => 'basculer', $plat->id],
+                                ['class' => $auMenu ? 'payet-toggle-pill is-on' : 'payet-toggle-pill is-off'],
+                            ) ?>
+                        </div>
                     </div>
                 </article>
             <?php endforeach; ?>

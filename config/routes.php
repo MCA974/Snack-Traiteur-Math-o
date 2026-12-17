@@ -92,6 +92,9 @@ return function (RouteBuilder $routes): void {
         $builder->connect('/gestion/carte/basculer/{id}', ['controller' => 'CarteDuJour', 'action' => 'basculer'])
             ->setPass(['id'])
             ->setPatterns(['id' => '[0-9]+']);
+        $builder->connect('/gestion/carte/epuiser/{id}', ['controller' => 'CarteDuJour', 'action' => 'epuiser'])
+            ->setPass(['id'])
+            ->setPatterns(['id' => '[0-9]+']);
         $builder->connect('/gestion/plats/ajouter', ['controller' => 'Plats', 'action' => 'add']);
         $builder->connect('/gestion/plats/modifier/{id}', ['controller' => 'Plats', 'action' => 'edit'])
             ->setPass(['id'])

@@ -299,10 +299,18 @@ body {
 }
 
 .payet-card-media {
+  position: relative;
   width: 100%;
   aspect-ratio: 16 / 10;
   background-color: var(--color-surface-container-low);
   overflow: hidden;
+}
+
+.payet-soldout-overlay {
+  position: absolute;
+  top: var(--space-md);
+  left: var(--space-md);
+  z-index: 2;
 }
 
 .payet-card-img {
@@ -521,6 +529,7 @@ body {
 }
 
 .payet-detail-media {
+  position: relative;
   width: 100%;
   aspect-ratio: 16 / 10;
   background-color: var(--color-surface-container-low);
@@ -1291,6 +1300,13 @@ textarea.payet-input {
   margin: 0;
 }
 
+.payet-menu-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  flex-wrap: wrap;
+}
+
 .payet-toggle-pill {
   min-height: 40px;
   padding: 8px 16px;
@@ -1310,6 +1326,12 @@ textarea.payet-input {
 .payet-toggle-pill.is-off {
   background-color: var(--color-surface-container-low);
   color: var(--color-on-surface);
+}
+
+.payet-toggle-pill.is-soldout {
+  background-color: var(--color-inverse-surface);
+  border-color: var(--color-inverse-surface);
+  color: var(--color-inverse-on-surface);
 }
 
 /* Écran 9 — Formulaire fiche repas */

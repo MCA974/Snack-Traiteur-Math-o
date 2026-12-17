@@ -37,6 +37,10 @@ class CarteDuJourControllerTest extends TestCase
         $this->enableCsrfToken();
         $this->post('/gestion/carte/basculer/4');
         $this->assertRedirectContains('/gestion/connexion');
+
+        $this->enableCsrfToken();
+        $this->post('/gestion/carte/epuiser/1');
+        $this->assertRedirectContains('/gestion/connexion');
     }
 
     /**
@@ -81,5 +85,33 @@ class CarteDuJourControllerTest extends TestCase
 
         $this->get('/');
         $this->assertResponseNotContains('Cabri massalé');
+    }
+
+    /**
+     * Vérifie que M. Payet peut marquer un plat épuisé et que le client ne peut plus le commander (US6, US15).
+     *
+     * @return void
+     */
+    public function testMarquerPlatEpuiseBloqueAjoutPanier(): void
+    {
+        $this->session(['Auth' => ['id' => 1, 'email' => 'payet@leptitpayet.re']]);
+        $this->enableCsrfToken();
+        $this->post('/gestion/carte/epuiser/1');
+        $this->assertRedirect(['controller' => 'CarteDuJour', 'action' => 'index']);
+
+        $this->get('/');
+        $this->assertResponseOk();
+        $this->assertResponseContains('payet-card-soldout');
+        $this->assertResponseContains('Épuisé');
+        $this->assertResponseContains('2 plats disponibles');
+
+        $this->get('/plats/view/1');
+        $this->assertResponseOk();
+        $this->assertResponseContains("Épuisé — indisponible aujourd'hui");
+
+        $this->enableCsrfToken();
+        $this->post('/panier/ajouter/1');
+        $this->assertRedirect(['controller' => 'Plats', 'action' => 'index']);
+        $this->assertSession(null, 'Panier');
     }
 }

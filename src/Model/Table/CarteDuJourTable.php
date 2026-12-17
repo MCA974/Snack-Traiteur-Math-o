@@ -100,7 +100,10 @@ class CarteDuJourTable extends Table
                 'CarteDuJour.date_carte' => $targetDate,
                 'CarteDuJour.au_menu' => true,
             ])
-            ->orderBy(['Plats.nom' => 'ASC']);
+            ->orderBy([
+                'CarteDuJour.epuise' => 'ASC',
+                'Plats.nom' => 'ASC',
+            ]);
     }
 
     /**
