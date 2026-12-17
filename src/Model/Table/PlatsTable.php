@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 namespace App\Model\Table;
 
+use Cake\Database\Schema\TableSchemaInterface;
 use Cake\ORM\Table;
 use Cake\Validation\Validator;
 
@@ -34,6 +35,19 @@ class PlatsTable extends Table
         $this->hasMany('CarteDuJour', [
             'foreignKey' => 'plat_id',
         ]);
+    }
+
+    /**
+     * Force le type JSON sur la colonne allergenes (compatible PostgreSQL et SQLite).
+     *
+     * @return \Cake\Database\Schema\TableSchemaInterface
+     */
+    public function getSchema(): TableSchemaInterface
+    {
+        $schema = parent::getSchema();
+        $schema->setColumnType('allergenes', 'json');
+
+        return $schema;
     }
 
     /**

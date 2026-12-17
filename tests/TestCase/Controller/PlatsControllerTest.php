@@ -60,4 +60,51 @@ class PlatsControllerTest extends TestCase
         $this->assertResponseContains('La carte du jour arrive bientôt');
         $this->assertResponseNotContains('Rougail saucisses');
     }
+
+    /**
+     * Vérifie que la fiche d'un plat affiche les allergènes, le prix et la description (US3).
+     *
+     * @return void
+     */
+    public function testFichePlatAfficheDetailsEtAllergenes(): void
+    {
+        $this->get('/plats/view/1');
+
+        $this->assertResponseOk();
+        $this->assertResponseContains('Rougail saucisses &amp; riz');
+        $this->assertResponseContains('11,50 €');
+        $this->assertResponseContains('Saucisses fumées mijotées.');
+        $this->assertResponseContains('Allergènes présents');
+        $this->assertResponseContains('Gluten');
+        $this->assertResponseContains('Céleri');
+    }
+
+    /**
+     * Vérifie l'affichage lorsqu'un plat ne déclare aucun allergène.
+     *
+     * @return void
+     */
+    public function testFichePlatSansAllergene(): void
+    {
+        $this->get('/plats/view/2');
+
+        $this->assertResponseOk();
+        $this->assertResponseContains('Cari poulet &amp; grains');
+        $this->assertResponseContains('11,00 €');
+        $this->assertResponseContains('Aucun allergène déclaré sur cette fiche.');
+    }
+
+    /**
+     * Vérifie qu'un identifiant inexistant ou invalide renvoie une erreur 404.
+     *
+     * @return void
+     */
+    public function testFichePlatInexistantRetourne404(): void
+    {
+        $this->get('/plats/view/99999');
+        $this->assertResponseCode(404);
+
+        $this->get('/plats/view/abc');
+        $this->assertResponseCode(404);
+    }
 }

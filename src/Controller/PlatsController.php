@@ -3,8 +3,10 @@ declare(strict_types=1);
 
 namespace App\Controller;
 
+use Cake\Http\Exception\NotFoundException;
+
 /**
- * Contrôleur gérant l'affichage de la carte du jour côté client.
+ * Contrôleur gérant l'affichage de la carte du jour et des fiches repas côté client.
  */
 class PlatsController extends AppController
 {
@@ -19,5 +21,22 @@ class PlatsController extends AppController
         $platsDuJour = $carteDuJourTable->find('duJour')->all();
 
         $this->set(compact('platsDuJour'));
+    }
+
+    /**
+     * Affiche la fiche détaillée d'un plat (photo, description, prix, allergènes — US3).
+     *
+     * @param string|null $id Identifiant du plat.
+     * @return void
+     */
+    public function view(?string $id = null): void
+    {
+        if ($id === null || !ctype_digit($id)) {
+            throw new NotFoundException('Plat introuvable.');
+        }
+
+        $plat = $this->Plats->get((int)$id);
+
+        $this->set(compact('plat'));
     }
 }

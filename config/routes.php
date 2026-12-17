@@ -54,6 +54,9 @@ return function (RouteBuilder $routes): void {
          * Page d'accueil client : carte du jour (US1 / US2).
          */
         $builder->connect('/', ['controller' => 'Plats', 'action' => 'index']);
+        $builder->connect('/plats/view/{id}', ['controller' => 'Plats', 'action' => 'view'])
+            ->setPass(['id'])
+            ->setPatterns(['id' => '[0-9]+']);
 
         /*
          * ...and connect the rest of 'Pages' controller's URLs.

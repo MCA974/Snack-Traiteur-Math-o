@@ -43,24 +43,27 @@ $nbPlats = $platsDuJour->count();
                     : 'plat-defaut.svg';
                 ?>
                 <article class="plat-card">
-                    <div class="plat-card-media">
-                        <?= $this->Html->image($imagePath, [
-                            'alt' => h($plat->nom),
-                            'class' => 'plat-card-img',
-                            'loading' => 'lazy',
-                        ]) ?>
-                    </div>
-                    <div class="plat-card-body">
-                        <div class="plat-card-top">
-                            <h2 class="plat-card-title"><?= h($plat->nom) ?></h2>
-                            <span class="plat-card-price">
-                                <?= h(number_format((float)$plat->prix, 2, ',', ' ')) ?> €
-                            </span>
+                    <a class="plat-card-link" href="<?= $this->Url->build(['controller' => 'Plats', 'action' => 'view', $plat->id]) ?>">
+                        <div class="plat-card-media">
+                            <?= $this->Html->image($imagePath, [
+                                'alt' => h($plat->nom),
+                                'class' => 'plat-card-img',
+                                'loading' => 'lazy',
+                            ]) ?>
                         </div>
-                        <?php if (!empty($plat->description)) : ?>
-                            <p class="plat-card-desc"><?= h($plat->description) ?></p>
-                        <?php endif; ?>
-                    </div>
+                        <div class="plat-card-body">
+                            <div class="plat-card-top">
+                                <h2 class="plat-card-title"><?= h($plat->nom) ?></h2>
+                                <span class="plat-card-price">
+                                    <?= h(number_format((float)$plat->prix, 2, ',', ' ')) ?> €
+                                </span>
+                            </div>
+                            <?php if (!empty($plat->description)) : ?>
+                                <p class="plat-card-desc"><?= h($plat->description) ?></p>
+                            <?php endif; ?>
+                            <span class="plat-card-more">Voir la fiche et les allergènes →</span>
+                        </div>
+                    </a>
                 </article>
             <?php endforeach; ?>
         </div>
