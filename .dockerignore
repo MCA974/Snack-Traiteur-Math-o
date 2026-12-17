@@ -1,0 +1,15 @@
+.git
+.gitignore
+.gitattributes
+.phpunit.cache
+vendor
+tmp
+logs
+config/app_local.php
+config/.env
+docs
+tests
+phpunit.xml.dist
+phpcs.xml
+phpstan.neon
+psalm.xml
