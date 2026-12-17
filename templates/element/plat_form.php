@@ -7,7 +7,7 @@
  * @var array<string> $allergenesDisponibles
  */
 
-$imagePath = !empty($plat->photo) ? 'plats/' . $plat->photo : 'plat-defaut.svg';
+$imagePath = $this->Plat->imageSource($plat);
 $allergenesActuels = is_array($plat->allergenes) ? $plat->allergenes : [];
 ?>
 

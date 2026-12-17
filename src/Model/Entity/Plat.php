@@ -14,6 +14,8 @@ use Cake\ORM\Entity;
  * @property string $prix
  * @property array<string>|null $allergenes
  * @property string|null $photo
+ * @property string|null $photo_mime
+ * @property string|null $photo_data
  * @property \Cake\I18n\DateTime $created
  * @property \Cake\I18n\DateTime $modified
  *
@@ -32,7 +34,18 @@ class Plat extends Entity
         'prix' => true,
         'allergenes' => true,
         'photo' => true,
+        'photo_mime' => false,
+        'photo_data' => false,
         'created' => false,
         'modified' => false,
+    ];
+
+    /**
+     * Masque le contenu binaire encodé lors de la sérialisation de l'entité.
+     *
+     * @var array<string>
+     */
+    protected array $_hidden = [
+        'photo_data',
     ];
 }

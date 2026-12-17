@@ -47,7 +47,7 @@ $nbArticlesPanier = $panierCount ?? 0;
                 <?php
                 $plat = $ligneCarte->plat;
                 $estEpuise = (bool)$ligneCarte->epuise;
-                $imagePath = !empty($plat->photo) ? 'plats/' . $plat->photo : 'plat-defaut.svg';
+                $imagePath = $this->Plat->imageSource($plat);
                 $allergenes = is_array($plat->allergenes) ? $plat->allergenes : [];
                 ?>
                 <article class="payet-card <?= $estEpuise ? 'payet-card-soldout' : 'payet-card-interactive' ?>">

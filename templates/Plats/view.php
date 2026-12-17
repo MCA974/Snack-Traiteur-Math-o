@@ -10,7 +10,7 @@
 
 $this->assign('title', $plat->nom);
 
-$imagePath = !empty($plat->photo) ? 'plats/' . $plat->photo : 'plat-defaut.svg';
+$imagePath = $this->Plat->imageSource($plat);
 $allergenes = is_array($plat->allergenes) ? $plat->allergenes : [];
 $auMenu = $auMenuAujourdHui ?? true;
 $epuise = $estEpuise ?? false;

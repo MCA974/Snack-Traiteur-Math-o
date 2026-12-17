@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 namespace App\Controller;
 
+use App\Model\Table\PlatsTable;
 use Cake\Http\Response;
 use DateTimeImmutable;
 use DateTimeZone;
@@ -21,6 +22,7 @@ class CarteDuJourController extends AppController
     {
         $plats = $this->fetchTable('Plats')
             ->find()
+            ->select(PlatsTable::LIST_FIELDS)
             ->orderBy(['Plats.nom' => 'ASC'])
             ->all();
 

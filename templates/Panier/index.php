@@ -42,7 +42,7 @@ $nbArticles = $panierCount ?? 0;
                 $plat = $ligne['plat'];
                 $quantite = $ligne['quantite'];
                 $sousTotal = $ligne['sousTotal'];
-                $imagePath = !empty($plat->photo) ? 'plats/' . $plat->photo : 'plat-defaut.svg';
+                $imagePath = $this->Plat->imageSource($plat);
                 ?>
                 <article class="payet-cart-item">
                     <div class="payet-cart-thumb">

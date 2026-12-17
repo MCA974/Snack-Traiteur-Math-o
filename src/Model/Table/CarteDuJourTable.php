@@ -95,7 +95,9 @@ class CarteDuJourTable extends Table
         $targetDate = $date ?? (new DateTimeImmutable('now', new DateTimeZone('Indian/Reunion')))->format('Y-m-d');
 
         return $query
-            ->contain(['Plats'])
+            ->contain([
+                'Plats' => fn(SelectQuery $q): SelectQuery => $q->select(PlatsTable::LIST_FIELDS),
+            ])
             ->where([
                 'CarteDuJour.date_carte' => $targetDate,
                 'CarteDuJour.au_menu' => true,

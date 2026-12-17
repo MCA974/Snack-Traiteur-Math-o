@@ -43,7 +43,7 @@ $nbPlats = $plats->count();
                 $ligne = $lignesDuJour[$plat->id] ?? null;
                 $auMenu = $ligne !== null && $ligne->au_menu;
                 $estEpuise = $auMenu && $ligne->epuise;
-                $imagePath = !empty($plat->photo) ? 'plats/' . $plat->photo : 'plat-defaut.svg';
+                $imagePath = $this->Plat->imageSource($plat);
                 ?>
                 <article class="payet-card payet-menu-row-card<?= $auMenu ? ' is-active' : '' ?><?= $estEpuise ? ' payet-card-soldout' : '' ?>">
                     <div class="payet-menu-row-main">

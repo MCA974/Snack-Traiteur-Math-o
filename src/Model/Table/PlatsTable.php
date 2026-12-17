@@ -39,6 +39,23 @@ class PlatsTable extends Table
     ];
 
     /**
+     * Colonnes légères d'un plat (exclut photo_data pour les listes).
+     *
+     * @var array<string>
+     */
+    public const LIST_FIELDS = [
+        'Plats.id',
+        'Plats.nom',
+        'Plats.description',
+        'Plats.prix',
+        'Plats.allergenes',
+        'Plats.photo',
+        'Plats.photo_mime',
+        'Plats.created',
+        'Plats.modified',
+    ];
+
+    /**
      * Initialise la table, les comportements et les associations.
      *
      * @param array<string, mixed> $config Configuration de la table.

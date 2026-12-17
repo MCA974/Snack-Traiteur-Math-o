@@ -57,6 +57,9 @@ return function (RouteBuilder $routes): void {
         $builder->connect('/plats/view/{id}', ['controller' => 'Plats', 'action' => 'view'])
             ->setPass(['id'])
             ->setPatterns(['id' => '[0-9]+']);
+        $builder->connect('/plats/photo/{id}', ['controller' => 'Plats', 'action' => 'photo'])
+            ->setPass(['id'])
+            ->setPatterns(['id' => '[0-9]+']);
 
         /*
          * Panier client en session (US5).
