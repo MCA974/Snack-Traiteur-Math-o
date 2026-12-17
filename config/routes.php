@@ -81,9 +81,13 @@ return function (RouteBuilder $routes): void {
             ->setPatterns(['id' => '[0-9]+']);
 
         /*
-         * Espace gérant de M. Payet : connexion et tableau de bord (US9).
+         * Espace gérant de M. Payet : connexion, commandes du jour et validation (US9, US10, US11).
          */
-        $builder->connect('/gestion', ['controller' => 'Users', 'action' => 'index']);
+        $builder->connect('/gestion', ['controller' => 'Commandes', 'action' => 'index']);
+        $builder->connect('/gestion/commandes', ['controller' => 'Commandes', 'action' => 'index']);
+        $builder->connect('/gestion/commandes/valider/{id}', ['controller' => 'Commandes', 'action' => 'valider'])
+            ->setPass(['id'])
+            ->setPatterns(['id' => '[0-9]+']);
         $builder->connect('/gestion/connexion', ['controller' => 'Users', 'action' => 'login']);
         $builder->connect('/gestion/deconnexion', ['controller' => 'Users', 'action' => 'logout']);
 

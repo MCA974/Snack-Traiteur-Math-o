@@ -181,4 +181,60 @@ class CommandesControllerTest extends TestCase
         $this->get('/commandes/confirmation/1');
         $this->assertRedirect(['controller' => 'Plats', 'action' => 'index']);
     }
+
+    /**
+     * Vérifie que la liste des commandes du jour exige une connexion gérant (US9, US10).
+     *
+     * @return void
+     */
+    public function testListeCommandesExigeConnexionGerant(): void
+    {
+        $this->get('/gestion/commandes');
+        $this->assertRedirectContains('/gestion/connexion');
+
+        $this->enableCsrfToken();
+        $this->post('/gestion/commandes/valider/1');
+        $this->assertRedirectContains('/gestion/connexion');
+    }
+
+    /**
+     * Vérifie que M. Payet connecté voit les commandes du jour avec tous les détails (critère US10).
+     *
+     * @return void
+     */
+    public function testGerantConnecteVoitCommandesDuJour(): void
+    {
+        $this->session(['Auth' => ['id' => 1, 'email' => 'payet@leptitpayet.re']]);
+        $this->get('/gestion/commandes');
+
+        $this->assertResponseOk();
+        $this->assertResponseContains('Commandes du jour');
+        $this->assertResponseContains('Jean Dupont');
+        $this->assertResponseContains('0692 00 00 01');
+        $this->assertResponseContains('Rougail saucisses &amp; riz');
+        $this->assertResponseContains('11,50 €');
+        $this->assertResponseContains('En attente');
+    }
+
+    /**
+     * Vérifie la validation d'une commande en attente par M. Payet (critère US11).
+     *
+     * @return void
+     */
+    public function testGerantValideCommande(): void
+    {
+        $this->session(['Auth' => ['id' => 1, 'email' => 'payet@leptitpayet.re']]);
+        $this->enableCsrfToken();
+
+        $this->post('/gestion/commandes/valider/1');
+        $this->assertRedirect(['controller' => 'Commandes', 'action' => 'index']);
+
+        $commande = $this->getTableLocator()->get('Commandes')->get(1);
+        $this->assertSame(Commande::ETAT_VALIDEE, $commande->etat);
+
+        $this->session(['Auth' => ['id' => 1, 'email' => 'payet@leptitpayet.re']]);
+        $this->get('/gestion/commandes');
+        $this->assertResponseOk();
+        $this->assertResponseContains('Validée');
+    }
 }

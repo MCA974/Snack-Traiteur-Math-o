@@ -46,7 +46,10 @@ class UsersController extends AppController
 
         $result = $this->Authentication->getResult();
         if ($result !== null && $result->isValid()) {
-            $redirect = $this->Authentication->getLoginRedirect() ?? ['action' => 'index'];
+            $redirect = $this->Authentication->getLoginRedirect() ?? [
+                'controller' => 'Commandes',
+                'action' => 'index',
+            ];
 
             return $this->redirect($redirect);
         }

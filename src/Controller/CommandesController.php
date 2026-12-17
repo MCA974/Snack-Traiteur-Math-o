@@ -3,17 +3,19 @@ declare(strict_types=1);
 
 namespace App\Controller;
 
+use App\Model\Entity\Commande;
 use Cake\Event\EventInterface;
 use Cake\Http\Response;
 use RuntimeException;
 
 /**
- * Contrôleur gérant la validation et la confirmation de commande côté client (US4, US7, US8).
+ * Contrôleur gérant les commandes client (US4, US7, US8) et leur suivi par M. Payet (US10, US11).
  */
 class CommandesController extends AppController
 {
     /**
      * Déclare les actions publiques de passage et confirmation de commande (RT2).
+     * Les actions de gestion (index, valider) restent protégées par authentification.
      *
      * @param \Cake\Event\EventInterface<\Cake\Controller\Controller> $event Événement CakePHP.
      * @return void
@@ -23,6 +25,51 @@ class CommandesController extends AppController
         parent::beforeFilter($event);
 
         $this->Authentication->allowUnauthenticated(['add', 'confirmation']);
+    }
+
+    /**
+     * Affiche la liste des commandes du jour pour M. Payet (écran 7 — US10).
+     *
+     * @return void
+     */
+    public function index(): void
+    {
+        /** @var \App\Model\Table\CommandesTable $commandesTable */
+        $commandesTable = $this->Commandes;
+        $commandes = $commandesTable->find('duJour')->all();
+
+        $this->set(compact('commandes'));
+    }
+
+    /**
+     * Valide une commande en attente (US11).
+     *
+     * @param string|null $id Identifiant de la commande.
+     * @return \Cake\Http\Response|null
+     */
+    public function valider(?string $id = null): ?Response
+    {
+        $this->request->allowMethod(['post']);
+
+        if ($id === null || !ctype_digit($id)) {
+            $this->Flash->error('Commande introuvable.');
+
+            return $this->redirect(['action' => 'index']);
+        }
+
+        $commande = $this->Commandes->get((int)$id);
+        if ($commande->etat === Commande::ETAT_EN_ATTENTE) {
+            $commande->etat = Commande::ETAT_VALIDEE;
+            if ($this->Commandes->save($commande)) {
+                $this->Flash->success(sprintf('Commande N° %d validée.', $commande->numero));
+            } else {
+                $this->Flash->error('Impossible de valider cette commande.');
+            }
+        } else {
+            $this->Flash->info(sprintf('La commande N° %d est déjà traitée.', $commande->numero));
+        }
+
+        return $this->redirect(['action' => 'index']);
     }
 
     /**

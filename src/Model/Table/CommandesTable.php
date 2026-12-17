@@ -6,6 +6,7 @@ namespace App\Model\Table;
 use App\Model\Entity\Commande;
 use Cake\Chronos\Chronos;
 use Cake\ORM\Locator\LocatorAwareTrait;
+use Cake\ORM\Query\SelectQuery;
 use Cake\ORM\Table;
 use Cake\Validation\Validator;
 use DateTimeInterface;
@@ -133,6 +134,29 @@ class CommandesTable extends Table
         $maxNumero = (int)($resultat['max_numero'] ?? 0);
 
         return $maxNumero + 1;
+    }
+
+    /**
+     * Finder retournant les commandes du jour (fuseau Indian/Reunion) avec leurs lignes et plats.
+     *
+     * @param \Cake\ORM\Query\SelectQuery<\App\Model\Entity\Commande> $query Requête ORM.
+     * @return \Cake\ORM\Query\SelectQuery<\App\Model\Entity\Commande>
+     */
+    public function findDuJour(SelectQuery $query): SelectQuery
+    {
+        $debutJour = Chronos::now('Indian/Reunion')->startOfDay();
+        $finJour = $debutJour->addDays(1);
+
+        return $query
+            ->contain(['LignesCommande.Plats'])
+            ->where([
+                'Commandes.created >=' => $debutJour,
+                'Commandes.created <' => $finJour,
+            ])
+            ->orderBy([
+                'Commandes.etat' => 'ASC',
+                'Commandes.numero' => 'DESC',
+            ]);
     }
 
     /**

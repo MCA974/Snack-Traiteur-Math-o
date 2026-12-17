@@ -20,6 +20,9 @@ class UsersControllerTest extends TestCase
      */
     protected array $fixtures = [
         'app.Users',
+        'app.Plats',
+        'app.Commandes',
+        'app.LignesCommande',
     ];
 
     /**
@@ -78,13 +81,13 @@ class UsersControllerTest extends TestCase
             'password' => 'Payet2026!',
         ]);
 
-        $this->assertRedirect(['controller' => 'Users', 'action' => 'index']);
+        $this->assertRedirect(['controller' => 'Commandes', 'action' => 'index']);
         $this->assertSessionHasKey('Auth');
 
         $this->session(['Auth' => ['id' => 1, 'email' => 'payet@leptitpayet.re']]);
         $this->get('/gestion');
         $this->assertResponseOk();
-        $this->assertResponseContains('Bienvenue M. Payet');
+        $this->assertResponseContains('Commandes du jour');
     }
 
     /**

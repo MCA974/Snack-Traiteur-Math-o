@@ -20,7 +20,7 @@ class CommandesFixture extends TestFixture
      */
     public function init(): void
     {
-        $now = (new DateTimeImmutable('now', new DateTimeZone('UTC')))->format('Y-m-d H:i:s');
+        $now = (new DateTimeImmutable('now', new DateTimeZone('Indian/Reunion')))->format('Y-m-d H:i:s');
         $this->records = [
             [
                 'numero' => 1,

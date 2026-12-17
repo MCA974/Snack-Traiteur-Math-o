@@ -914,6 +914,187 @@ body {
     font-size: 0.8rem;
 }
 
+/* Espace gérant — Commandes du jour (Écran 7 — US10, US11) */
+.gestion-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    background-color: var(--surface-white);
+    border: 1px solid var(--border-soft);
+    border-radius: var(--radius-card);
+    padding: 0.55rem 0.75rem;
+    margin-bottom: 1.25rem;
+    box-shadow: var(--shadow-card);
+}
+
+.gestion-nav-tabs {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.gestion-tab {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+    padding: 0.45rem 0.85rem;
+    border-radius: var(--radius-pill);
+    text-decoration: none;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    font-weight: 700;
+    background-color: transparent;
+}
+
+.gestion-tab:hover {
+    background-color: var(--surface-warm);
+    color: var(--text-main);
+}
+
+.gestion-tab.is-active {
+    background-color: #fdf2f2;
+    color: var(--brand-red);
+    border: 1px solid #f5c2c0;
+}
+
+.gestion-logout-btn {
+    min-height: 38px;
+    padding: 0.4rem 0.85rem;
+    border-radius: 8px;
+    border: 1px solid var(--border-soft);
+    background-color: var(--surface-warm);
+    color: var(--text-main);
+    font-size: 0.85rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.gestion-logout-btn:hover {
+    background-color: var(--border-soft);
+}
+
+.gestion-refresh-note {
+    margin: 0.15rem 0 0;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+}
+
+.commandes-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+}
+
+.commande-card {
+    background-color: var(--surface-white);
+    border: 1px solid var(--border-soft);
+    border-radius: var(--radius-card);
+    padding: 1.1rem;
+    box-shadow: var(--shadow-card);
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+}
+
+.commande-card--validee {
+    background-color: #fcfaf7;
+}
+
+.commande-card-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 0.75rem;
+}
+
+.commande-card-identity {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    flex-wrap: wrap;
+    font-size: 1.05rem;
+}
+
+.commande-numero-mini {
+    background-color: var(--surface-warm);
+    border-radius: 6px;
+    padding: 0.15rem 0.45rem;
+    font-size: 0.82rem;
+    font-weight: 800;
+    color: var(--text-main);
+}
+
+.commande-card-meta {
+    margin-top: 0.3rem;
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    align-items: center;
+}
+
+.commande-tel-link {
+    color: var(--brand-red);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.commande-tel-link:hover {
+    text-decoration: underline;
+}
+
+.etat-badge--validee {
+    background-color: #e0f2f1;
+    color: #0f665f;
+    border: 1px solid #9ad3cd;
+}
+
+.etat-badge--refusee {
+    background-color: #fdecea;
+    color: #8c1d18;
+    border: 1px solid #f5c2c0;
+}
+
+.commande-lignes {
+    list-style: none;
+    padding: 0.65rem 0;
+    margin: 0;
+    border-top: 1px solid var(--border-soft);
+    border-bottom: 1px solid var(--border-soft);
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+}
+
+.commande-ligne-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.75rem;
+    font-size: 0.94rem;
+}
+
+.commande-card-footer {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin-top: auto;
+}
+
+.commande-card-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-weight: 700;
+}
+
+.commande-card-total strong {
+    font-size: 1.15rem;
+    color: var(--brand-red);
+}
+
 .btn-secondary {
     display: inline-flex;
     align-items: center;
@@ -1028,6 +1209,11 @@ body {
     }
 
     .plats-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.25rem;
+    }
+
+    .commandes-grid {
         grid-template-columns: repeat(2, 1fr);
         gap: 1.25rem;
     }

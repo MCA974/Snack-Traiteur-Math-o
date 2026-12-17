@@ -52,7 +52,7 @@ $estGerant = $gerantConnecte ?? false;
         <p>Le p'tit Payet — Paiement en espèces uniquement au retrait</p>
         <p class="footer-gerant">
             <?php if ($estGerant) : ?>
-                <?= $this->Html->link('Espace gérant', ['controller' => 'Users', 'action' => 'index']) ?>
+                <?= $this->Html->link('Espace gérant', ['controller' => 'Commandes', 'action' => 'index']) ?>
             <?php else : ?>
                 <?= $this->Html->link('Accès gérant', ['controller' => 'Users', 'action' => 'login']) ?>
             <?php endif; ?>
