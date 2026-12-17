@@ -104,11 +104,11 @@ class CommandesControllerTest extends TestCase
     }
 
     /**
-     * Vérifie le refus d'une commande à 14h hors créneau (critère US4).
+     * Vérifie qu'une commande peut être passée à n'importe quelle heure (ex. 14h ou 23h).
      *
      * @return void
      */
-    public function testRefusCommandeHorsCreneau14h(): void
+    public function testCommandeAccepteeATouteHeure(): void
     {
         Chronos::setTestNow(Chronos::now('Indian/Reunion')->setTime(14, 0, 0));
         $this->session(['Panier' => [1 => 1]]);
@@ -120,9 +120,8 @@ class CommandesControllerTest extends TestCase
             'telephone' => '0692 12 34 56',
         ]);
 
-        $this->assertResponseOk();
-        $this->assertResponseContains('9h à 11h et 16h à 19h');
-        $this->assertSame(1, $this->getTableLocator()->get('Commandes')->find()->count());
+        $this->assertRedirectContains('/commandes/confirmation/');
+        $this->assertSame(2, $this->getTableLocator()->get('Commandes')->find()->count());
     }
 
     /**

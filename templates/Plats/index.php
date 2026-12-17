@@ -12,11 +12,11 @@ $nbPlats = $platsDuJour->count();
 $nbArticlesPanier = $panierCount ?? 0;
 ?>
 
-<section class="payet-banner-info" aria-label="Horaires de commande">
+<section class="payet-banner-info" aria-label="Informations de commande">
     <span class="material-symbols-outlined" aria-hidden="true">schedule</span>
     <div class="payet-banner-text">
-        <strong>Commandes : 9h - 11h et 16h - 19h</strong>
-        <span>Paiement en espèces au retrait</span>
+        <strong>Commandes ouvertes à toute heure</strong>
+        <span>Retrait : 9h - 11h et 16h - 19h • Paiement en espèces au retrait</span>
     </div>
 </section>
 

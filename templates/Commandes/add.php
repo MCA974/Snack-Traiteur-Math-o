@@ -6,7 +6,6 @@
  * @var \App\Model\Entity\Commande $commande
  * @var array<int, array{plat: \App\Model\Entity\Plat, quantite: int, prixUnitaire: float, sousTotal: float}> $lignesPanier
  * @var float $total
- * @var bool $dansCreneau
  */
 
 $this->assign('title', 'Validation de la commande');
@@ -32,16 +31,6 @@ $this->assign('title', 'Validation de la commande');
             <span>Aucun paiement en ligne. M. Payet valide votre commande avant préparation.</span>
         </div>
     </div>
-
-    <?php if (!$dansCreneau) : ?>
-        <div class="payet-alert-error" role="alert">
-            <strong>Commandes fermées pour le moment</strong>
-            <p>
-                Les commandes sont acceptées uniquement le matin de <strong>9h à 11h</strong>
-                et l'après-midi de <strong>16h à 19h</strong>.
-            </p>
-        </div>
-    <?php endif; ?>
 
     <div class="payet-checkout-grid">
         <div class="payet-panel">
@@ -94,7 +83,6 @@ $this->assign('title', 'Validation de la commande');
 
                 <?= $this->Form->button('Passer ma commande', [
                     'class' => 'payet-btn-primary payet-btn-block',
-                    'disabled' => !$dansCreneau,
                 ]) ?>
             <?= $this->Form->end() ?>
         </div>

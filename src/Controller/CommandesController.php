@@ -109,41 +109,34 @@ class CommandesController extends AppController
 
         /** @var \App\Model\Table\CommandesTable $commandesTable */
         $commandesTable = $this->Commandes;
-        $dansCreneau = $commandesTable->estDansCreneau();
         $commande = $commandesTable->newEmptyEntity();
 
         if ($this->request->is('post')) {
-            if (!$dansCreneau) {
-                $this->Flash->error(
-                    'Les commandes sont fermées actuellement. Créneaux ouverts : 9h à 11h et 16h à 19h.',
-                );
-            } else {
-                $commande = $commandesTable->patchEntity($commande, $this->request->getData());
-                if (!$commande->hasErrors()) {
-                    try {
-                        $saved = $commandesTable->creerDepuisPanier(
-                            $commande,
-                            $panierNettoye,
-                            $this->request->clientIp(),
-                        );
-                        if ($saved !== false) {
-                            $session->delete('Panier');
-                            $session->write('DerniereCommandeId', $saved->id);
-                            $this->Flash->success('Votre commande a bien été transmise à M. Payet !');
+            $commande = $commandesTable->patchEntity($commande, $this->request->getData());
+            if (!$commande->hasErrors()) {
+                try {
+                    $saved = $commandesTable->creerDepuisPanier(
+                        $commande,
+                        $panierNettoye,
+                        $this->request->clientIp(),
+                    );
+                    if ($saved !== false) {
+                        $session->delete('Panier');
+                        $session->write('DerniereCommandeId', $saved->id);
+                        $this->Flash->success('Votre commande a bien été transmise à M. Payet !');
 
-                            return $this->redirect(['action' => 'confirmation', $saved->id]);
-                        }
-                        $this->Flash->error("Impossible d'enregistrer votre commande pour le moment.");
-                    } catch (RuntimeException $e) {
-                        $this->Flash->error($e->getMessage());
+                        return $this->redirect(['action' => 'confirmation', $saved->id]);
                     }
-                } else {
-                    $this->Flash->error('Merci de vérifier les informations saisies ci-dessous.');
+                    $this->Flash->error("Impossible d'enregistrer votre commande pour le moment.");
+                } catch (RuntimeException $e) {
+                    $this->Flash->error($e->getMessage());
                 }
+            } else {
+                $this->Flash->error('Merci de vérifier les informations saisies ci-dessous.');
             }
         }
 
-        $this->set(compact('commande', 'lignesPanier', 'total', 'dansCreneau'));
+        $this->set(compact('commande', 'lignesPanier', 'total'));
 
         return null;
     }

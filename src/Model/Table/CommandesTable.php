@@ -169,10 +169,6 @@ class CommandesTable extends Table
      */
     public function creerDepuisPanier(Commande $commande, array $panier, ?string $adresseIp): Commande|false
     {
-        if (!$this->estDansCreneau()) {
-            throw new RuntimeException('Les commandes sont possibles uniquement de 9h à 11h et de 16h à 19h.');
-        }
-
         if ($panier === []) {
             throw new RuntimeException('Le panier est vide.');
         }

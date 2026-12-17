@@ -35,7 +35,7 @@ class PlatsControllerTest extends TestCase
 
         $this->assertResponseOk();
         $this->assertResponseContains('Le p&#039;tit Payet');
-        $this->assertResponseContains('Commandes : 9h - 11h et 16h - 19h');
+        $this->assertResponseContains('Commandes ouvertes à toute heure');
         $this->assertResponseContains('Rougail saucisses &amp; riz');
         $this->assertResponseContains('Cari poulet &amp; grains');
         $this->assertResponseContains('Boucané pomme de terre');
