@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 240" role="img" aria-label="Photo du plat bientôt disponible">
+  <rect width="400" height="240" fill="#efe6da"/>
+  <circle cx="200" cy="115" r="64" fill="#ffffff" stroke="#d9c8b4" stroke-width="4"/>
+  <circle cx="200" cy="115" r="46" fill="#f7efe4"/>
+  <path d="M175 118c8-16 42-16 50 0-8 14-42 14-50 0z" fill="#9e2a1c" opacity="0.85"/>
+  <text x="200" y="205" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" fill="#7a6452">Photo à venir</text>
+</svg>
