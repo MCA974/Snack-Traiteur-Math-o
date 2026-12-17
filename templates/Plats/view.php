@@ -67,8 +67,16 @@ $allergenes = is_array($plat->allergenes) ? $plat->allergenes : [];
         </section>
 
         <div class="plat-detail-actions">
+            <?= $this->Form->postButton(
+                sprintf('Ajouter au panier • %s €', number_format((float)$plat->prix, 2, ',', ' ')),
+                ['controller' => 'Panier', 'action' => 'ajouter', $plat->id],
+                [
+                    'data' => ['redirect' => 'panier'],
+                    'class' => 'btn-primary btn-block',
+                ]
+            ) ?>
             <?= $this->Html->link('← Retour à la carte', ['controller' => 'Plats', 'action' => 'index'], [
-                'class' => 'btn-secondary',
+                'class' => 'btn-secondary btn-block',
             ]) ?>
         </div>
     </div>

@@ -3,9 +3,11 @@
  * Layout principal de l'application « Le p'tit Payet », pensé mobile-first et responsive.
  *
  * @var \App\View\AppView $this
+ * @var int|null $panierCount
  */
 
 $siteTitle = "Le p'tit Payet";
+$nbArticlesPanier = $panierCount ?? 0;
 ?>
 <!DOCTYPE html>
 <html lang="fr">
@@ -30,6 +32,11 @@ $siteTitle = "Le p'tit Payet";
             <a class="brand" href="<?= $this->Url->build('/') ?>">
                 <span class="brand-name"><?= h($siteTitle) ?></span>
                 <span class="brand-subtitle">Snack traiteur • Retrait sur place</span>
+            </a>
+            <a class="header-cart-link" href="<?= $this->Url->build(['controller' => 'Panier', 'action' => 'index']) ?>">
+                <span aria-hidden="true">🛒</span>
+                <span>Panier</span>
+                <span class="header-cart-badge"><?= h((string)$nbArticlesPanier) ?></span>
             </a>
         </div>
     </header>

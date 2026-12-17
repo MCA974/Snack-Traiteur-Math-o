@@ -51,10 +51,24 @@ return function (RouteBuilder $routes): void {
 
     $routes->scope('/', function (RouteBuilder $builder): void {
         /*
-         * Page d'accueil client : carte du jour (US1 / US2).
+         * Page d'accueil client : carte du jour (US1 / US2) et fiche plat (US3).
          */
         $builder->connect('/', ['controller' => 'Plats', 'action' => 'index']);
         $builder->connect('/plats/view/{id}', ['controller' => 'Plats', 'action' => 'view'])
+            ->setPass(['id'])
+            ->setPatterns(['id' => '[0-9]+']);
+
+        /*
+         * Panier client en session (US5).
+         */
+        $builder->connect('/panier', ['controller' => 'Panier', 'action' => 'index']);
+        $builder->connect('/panier/ajouter/{id}', ['controller' => 'Panier', 'action' => 'ajouter'])
+            ->setPass(['id'])
+            ->setPatterns(['id' => '[0-9]+']);
+        $builder->connect('/panier/modifier/{id}', ['controller' => 'Panier', 'action' => 'modifier'])
+            ->setPass(['id'])
+            ->setPatterns(['id' => '[0-9]+']);
+        $builder->connect('/panier/retirer/{id}', ['controller' => 'Panier', 'action' => 'retirer'])
             ->setPass(['id'])
             ->setPatterns(['id' => '[0-9]+']);
 

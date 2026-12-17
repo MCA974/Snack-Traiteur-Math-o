@@ -4,10 +4,12 @@
  *
  * @var \App\View\AppView $this
  * @var \Cake\Datasource\ResultSetInterface<\App\Model\Entity\CarteDuJour> $platsDuJour
+ * @var int|null $panierCount
  */
 
 $this->assign('title', 'Carte du jour');
 $nbPlats = $platsDuJour->count();
+$nbArticlesPanier = $panierCount ?? 0;
 ?>
 
 <section class="creneaux-banner" aria-label="Horaires de commande">
@@ -64,8 +66,29 @@ $nbPlats = $platsDuJour->count();
                             <span class="plat-card-more">Voir la fiche et les allergènes →</span>
                         </div>
                     </a>
+                    <div class="plat-card-actions">
+                        <?= $this->Form->postButton(
+                            '+ Ajouter',
+                            ['controller' => 'Panier', 'action' => 'ajouter', $plat->id],
+                            ['class' => 'btn-primary btn-block']
+                        ) ?>
+                    </div>
                 </article>
             <?php endforeach; ?>
+        </div>
+    <?php endif; ?>
+
+    <?php if ($nbArticlesPanier > 0) : ?>
+        <div class="sticky-cart-bar">
+            <?= $this->Html->link(
+                sprintf(
+                    'Voir le panier (%d %s) →',
+                    $nbArticlesPanier,
+                    $nbArticlesPanier > 1 ? 'plats' : 'plat'
+                ),
+                ['controller' => 'Panier', 'action' => 'index'],
+                ['class' => 'btn-primary btn-block sticky-cart-btn']
+            ) ?>
         </div>
     <?php endif; ?>
 </section>
