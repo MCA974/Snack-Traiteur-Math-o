@@ -1,6 +1,6 @@
 <?php
 /**
- * Layout principal de l'application « Le p'tit Payet », pensé mobile-first et responsive.
+ * Layout principal de l'application « Le p'tit Payet », fidèle à la charte Castoro / Lato / Material Symbols.
  *
  * @var \App\View\AppView $this
  * @var int|null $panierCount
@@ -23,38 +23,51 @@ $estGerant = $gerantConnecte ?? false;
         <?php endif; ?>
     </title>
     <?= $this->Html->meta('icon') ?>
-    <?= $this->Html->css('app') ?>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Castoro:ital@0;1&family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+    <?= $this->Html->css('payet') ?>
     <?= $this->fetch('meta') ?>
     <?= $this->fetch('css') ?>
     <?= $this->fetch('script') ?>
 </head>
 <body>
-    <header class="site-header">
-        <div class="site-header-inner">
-            <a class="brand" href="<?= $this->Url->build('/') ?>">
-                <span class="brand-name"><?= h($siteTitle) ?></span>
-                <span class="brand-subtitle">Snack traiteur • Retrait sur place</span>
+    <header class="payet-header">
+        <div class="payet-header-inner">
+            <a class="payet-brand" href="<?= $this->Url->build('/') ?>">
+                <span class="payet-brand-name"><?= h($siteTitle) ?></span>
+                <span class="payet-brand-subtitle">Snack traiteur • Retrait sur place</span>
             </a>
-            <a class="header-cart-link" href="<?= $this->Url->build(['controller' => 'Panier', 'action' => 'index']) ?>">
-                <span aria-hidden="true">🛒</span>
-                <span>Panier</span>
-                <span class="header-cart-badge"><?= h((string)$nbArticlesPanier) ?></span>
+            <a
+                class="payet-btn-icon payet-cart-btn"
+                href="<?= $this->Url->build(['controller' => 'Panier', 'action' => 'index']) ?>"
+                aria-label="Panier (<?= h((string)$nbArticlesPanier) ?>)"
+            >
+                <span class="material-symbols-outlined" aria-hidden="true">shopping_bag</span>
+                <span class="payet-cart-count tabular-nums"><?= h((string)$nbArticlesPanier) ?></span>
             </a>
         </div>
     </header>
 
-    <main class="main-container">
+    <main class="payet-container">
         <?= $this->Flash->render() ?>
         <?= $this->fetch('content') ?>
     </main>
 
-    <footer class="site-footer">
+    <footer class="payet-footer">
         <p>Le p'tit Payet — Paiement en espèces uniquement au retrait</p>
-        <p class="footer-gerant">
+        <p class="payet-footer-gerant">
             <?php if ($estGerant) : ?>
-                <?= $this->Html->link('Espace gérant', ['controller' => 'Commandes', 'action' => 'index']) ?>
+                <a href="<?= $this->Url->build(['controller' => 'Commandes', 'action' => 'index']) ?>">
+                    <span class="material-symbols-outlined" aria-hidden="true">storefront</span>
+                    <span>Espace gérant</span>
+                </a>
             <?php else : ?>
-                <?= $this->Html->link('Accès gérant', ['controller' => 'Users', 'action' => 'login']) ?>
+                <a href="<?= $this->Url->build(['controller' => 'Users', 'action' => 'login']) ?>">
+                    <span class="material-symbols-outlined" aria-hidden="true">lock</span>
+                    <span>Accès gérant</span>
+                </a>
             <?php endif; ?>
         </p>
     </footer>

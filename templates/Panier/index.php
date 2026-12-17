@@ -12,32 +12,31 @@ $this->assign('title', 'Mon panier');
 $nbArticles = $panierCount ?? 0;
 ?>
 
-<nav class="subpage-nav" aria-label="Navigation du panier">
-    <?= $this->Html->link('← Retour à la carte du jour', ['controller' => 'Plats', 'action' => 'index'], [
-        'class' => 'back-link',
-    ]) ?>
+<nav class="payet-subnav" aria-label="Navigation du panier">
+    <a class="payet-back-link" href="<?= $this->Url->build(['controller' => 'Plats', 'action' => 'index']) ?>">
+        <span class="material-symbols-outlined" aria-hidden="true">arrow_back</span>
+        <span>Retour à la carte du jour</span>
+    </a>
 </nav>
 
 <section class="panier-section">
-    <div class="section-header">
-        <h1>Mon panier</h1>
-        <span class="plats-count">
+    <div class="payet-section-header">
+        <h1 class="font-headline-lg">Mon panier</h1>
+        <span class="payet-count-label tabular-nums">
             <?= h((string)$nbArticles) ?> <?= $nbArticles > 1 ? 'portions' : 'portion' ?>
         </span>
     </div>
 
     <?php if ($lignesPanier === []) : ?>
-        <div class="empty-carte">
-            <h2>Votre panier est vide</h2>
+        <div class="payet-empty-box">
+            <h2 class="font-headline-md">Votre panier est vide</h2>
             <p>Ajoutez un ou plusieurs plats depuis la carte du jour pour préparer votre commande.</p>
-            <div class="empty-carte-actions">
-                <?= $this->Html->link('Voir la carte du jour', ['controller' => 'Plats', 'action' => 'index'], [
-                    'class' => 'btn-primary',
-                ]) ?>
-            </div>
+            <?= $this->Html->link('Voir la carte du jour', ['controller' => 'Plats', 'action' => 'index'], [
+                'class' => 'payet-btn-primary',
+            ]) ?>
         </div>
     <?php else : ?>
-        <div class="panier-list">
+        <div class="payet-cart-list">
             <?php foreach ($lignesPanier as $ligne) : ?>
                 <?php
                 $plat = $ligne['plat'];
@@ -45,82 +44,80 @@ $nbArticles = $panierCount ?? 0;
                 $sousTotal = $ligne['sousTotal'];
                 $imagePath = !empty($plat->photo) ? 'plats/' . $plat->photo : 'plat-defaut.svg';
                 ?>
-                <article class="panier-item">
-                    <div class="panier-item-main">
-                        <div class="panier-item-thumb">
-                            <?= $this->Html->image($imagePath, [
-                                'alt' => h($plat->nom),
-                                'class' => 'panier-item-img',
-                            ]) ?>
-                        </div>
-                        <div class="panier-item-info">
-                            <div class="panier-item-top">
-                                <h2 class="panier-item-title">
-                                    <?= $this->Html->link(
-                                        $plat->nom,
-                                        ['controller' => 'Plats', 'action' => 'view', $plat->id],
-                                        ['class' => 'panier-item-link']
-                                    ) ?>
-                                </h2>
-                                <span class="panier-item-subtotal">
-                                    <?= h(number_format($sousTotal, 2, ',', ' ')) ?> €
-                                </span>
-                            </div>
-                            <span class="panier-item-unit">
-                                <?= h(number_format((float)$plat->prix, 2, ',', ' ')) ?> € / u.
+                <article class="payet-cart-item">
+                    <div class="payet-cart-thumb">
+                        <?= $this->Html->image($imagePath, [
+                            'alt' => h($plat->nom),
+                            'class' => 'payet-cart-img',
+                        ]) ?>
+                    </div>
+                    <div class="payet-cart-info">
+                        <div class="payet-cart-top">
+                            <h2 class="payet-cart-title">
+                                <?= $this->Html->link(
+                                    $plat->nom,
+                                    ['controller' => 'Plats', 'action' => 'view', $plat->id],
+                                ) ?>
+                            </h2>
+                            <span class="payet-cart-subtotal tabular-nums">
+                                <?= h(number_format($sousTotal, 2, ',', ' ')) ?> €
                             </span>
+                        </div>
+                        <span class="payet-cart-unit tabular-nums">
+                            <?= h(number_format((float)$plat->prix, 2, ',', ' ')) ?> € / u.
+                        </span>
 
-                            <div class="panier-item-controls">
-                                <div class="qty-stepper" aria-label="Quantité pour <?= h($plat->nom) ?>">
-                                    <?= $this->Form->postButton(
-                                        '−',
-                                        ['controller' => 'Panier', 'action' => 'modifier', $plat->id],
-                                        [
-                                            'data' => ['operation' => 'moins'],
-                                            'class' => 'qty-btn',
-                                            'aria-label' => 'Retirer une portion de ' . $plat->nom,
-                                        ]
-                                    ) ?>
-                                    <span class="qty-value"><?= h((string)$quantite) ?></span>
-                                    <?= $this->Form->postButton(
-                                        '+',
-                                        ['controller' => 'Panier', 'action' => 'modifier', $plat->id],
-                                        [
-                                            'data' => ['operation' => 'plus'],
-                                            'class' => 'qty-btn',
-                                            'aria-label' => 'Ajouter une portion de ' . $plat->nom,
-                                        ]
-                                    ) ?>
-                                </div>
-
+                        <div class="payet-cart-controls">
+                            <div class="payet-qty-stepper" aria-label="Quantité pour <?= h($plat->nom) ?>">
                                 <?= $this->Form->postButton(
-                                    'Retirer',
-                                    ['controller' => 'Panier', 'action' => 'retirer', $plat->id],
-                                    ['class' => 'btn-remove']
+                                    '−',
+                                    ['controller' => 'Panier', 'action' => 'modifier', $plat->id],
+                                    [
+                                        'data' => ['operation' => 'moins'],
+                                        'class' => 'payet-qty-btn',
+                                        'aria-label' => 'Retirer une portion de ' . $plat->nom,
+                                    ],
+                                ) ?>
+                                <span class="payet-qty-value tabular-nums"><?= h((string)$quantite) ?></span>
+                                <?= $this->Form->postButton(
+                                    '+',
+                                    ['controller' => 'Panier', 'action' => 'modifier', $plat->id],
+                                    [
+                                        'data' => ['operation' => 'plus'],
+                                        'class' => 'payet-qty-btn',
+                                        'aria-label' => 'Ajouter une portion de ' . $plat->nom,
+                                    ],
                                 ) ?>
                             </div>
+
+                            <?= $this->Form->postButton(
+                                'Retirer',
+                                ['controller' => 'Panier', 'action' => 'retirer', $plat->id],
+                                ['class' => 'payet-btn-remove'],
+                            ) ?>
                         </div>
                     </div>
                 </article>
             <?php endforeach; ?>
         </div>
 
-        <div class="panier-summary">
-            <div class="panier-total-row">
+        <div class="payet-summary-card">
+            <div class="payet-total-row">
                 <span>Total</span>
-                <strong class="panier-total-value">
+                <strong class="payet-total-value tabular-nums">
                     <?= h(number_format($total, 2, ',', ' ')) ?> €
                 </strong>
             </div>
-            <p class="panier-cash-note">
-                Paiement uniquement en espèces au retrait sur place.
+            <p class="payet-cash-note">
+                <span class="material-symbols-outlined" aria-hidden="true">payments</span>
+                <span>Paiement uniquement en espèces au retrait sur place.</span>
             </p>
-            <div class="panier-actions">
+            <div class="payet-stack-actions">
                 <?= $this->Html->link('Valider ma commande →', ['controller' => 'Commandes', 'action' => 'add'], [
-                    'class' => 'btn-primary btn-block',
+                    'class' => 'payet-btn-primary payet-btn-block',
                 ]) ?>
-                <?= $this->Html->link('← Ajouter d\'autres plats', ['controller' => 'Plats', 'action' => 'index'], [
-                    'class' => 'btn-secondary btn-block',
+                <?= $this->Html->link("Ajouter d'autres plats", ['controller' => 'Plats', 'action' => 'index'], [
+                    'class' => 'payet-btn-secondary payet-btn-block',
                 ]) ?>
             </div>
         </div>

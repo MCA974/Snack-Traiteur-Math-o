@@ -15,23 +15,23 @@ $nbCommandes = $commandes->count();
 <?= $this->element('gestion_nav', ['actif' => 'commandes']) ?>
 
 <section class="gestion-commandes">
-    <div class="section-header">
+    <div class="payet-section-header">
         <div>
-            <h1>Commandes du jour</h1>
-            <p class="gestion-refresh-note">Actualisation automatique toutes les 15 secondes</p>
+            <h1 class="font-headline-lg">Commandes du jour</h1>
+            <p class="payet-refresh-note">Actualisation automatique toutes les 15 secondes</p>
         </div>
-        <span class="plats-count">
+        <span class="payet-count-label tabular-nums">
             <?= h((string)$nbCommandes) ?> <?= $nbCommandes > 1 ? 'commandes' : 'commande' ?>
         </span>
     </div>
 
     <?php if ($nbCommandes === 0) : ?>
-        <div class="empty-carte">
-            <h2>Aucune commande pour le moment</h2>
+        <div class="payet-empty-box">
+            <h2 class="font-headline-md">Aucune commande pour le moment</h2>
             <p>Les nouvelles commandes passées par vos clients apparaîtront ici automatiquement.</p>
         </div>
     <?php else : ?>
-        <div class="commandes-grid">
+        <div class="payet-grid">
             <?php foreach ($commandes as $commande) : ?>
                 <?php
                 $estEnAttente = $commande->etat === Commande::ETAT_EN_ATTENTE;
@@ -39,57 +39,58 @@ $nbCommandes = $commandes->count();
                 $heure = $commande->created->setTimezone('Indian/Reunion')->format('H\hi');
                 $telHref = preg_replace('/\s+/', '', $commande->telephone);
                 ?>
-                <article class="commande-card <?= $estValidee ? 'commande-card--validee' : '' ?>">
-                    <div class="commande-card-head">
+                <article class="payet-card payet-order-card">
+                    <div class="payet-order-head">
                         <div>
-                            <div class="commande-card-identity">
-                                <span class="commande-numero-mini">N° <?= h((string)$commande->numero) ?></span>
-                                <strong><?= h($commande->prenom . ' ' . $commande->nom) ?></strong>
+                            <div class="payet-order-identity">
+                                <span class="payet-order-num tabular-nums">N° <?= h((string)$commande->numero) ?></span>
+                                <strong class="font-title-lg"><?= h($commande->prenom . ' ' . $commande->nom) ?></strong>
                             </div>
-                            <div class="commande-card-meta">
-                                <a class="commande-tel-link" href="tel:<?= h((string)$telHref) ?>">
-                                    📞 <?= h($commande->telephone) ?>
+                            <div class="payet-order-meta">
+                                <a class="payet-tel-link tabular-nums" href="tel:<?= h((string)$telHref) ?>">
+                                    <span class="material-symbols-outlined" aria-hidden="true">call</span>
+                                    <span><?= h($commande->telephone) ?></span>
                                 </a>
-                                <span class="commande-heure">• <?= h($heure) ?></span>
+                                <span class="tabular-nums">• <?= h($heure) ?></span>
                             </div>
                         </div>
 
                         <?php if ($estEnAttente) : ?>
-                            <span class="etat-badge etat-badge--attente">En attente</span>
+                            <span class="payet-badge-pending">En attente</span>
                         <?php elseif ($estValidee) : ?>
-                            <span class="etat-badge etat-badge--validee">Validée</span>
+                            <span class="payet-badge-validated">Validée</span>
                         <?php else : ?>
-                            <span class="etat-badge etat-badge--refusee">Refusée</span>
+                            <span class="payet-badge-refused">Refusée</span>
                         <?php endif; ?>
                     </div>
 
-                    <ul class="commande-lignes">
+                    <ul class="payet-order-lines">
                         <?php foreach ($commande->lignes_commande as $ligne) : ?>
                             <?php $sousTotal = (float)$ligne->prix_unitaire * (int)$ligne->quantite; ?>
-                            <li class="commande-ligne-row">
+                            <li class="payet-order-line">
                                 <span>
-                                    <strong><?= h((string)$ligne->quantite) ?> ×</strong>
+                                    <strong class="tabular-nums"><?= h((string)$ligne->quantite) ?> ×</strong>
                                     <?= h($ligne->plat->nom) ?>
                                 </span>
-                                <span><?= h(number_format($sousTotal, 2, ',', ' ')) ?> €</span>
+                                <span class="tabular-nums"><?= h(number_format($sousTotal, 2, ',', ' ')) ?> €</span>
                             </li>
                         <?php endforeach; ?>
                     </ul>
 
-                    <div class="commande-card-footer">
-                        <div class="commande-card-total">
+                    <div class="payet-order-footer">
+                        <div class="payet-order-total">
                             <span>Total espèces</span>
-                            <strong><?= h(number_format((float)$commande->total, 2, ',', ' ')) ?> €</strong>
+                            <strong class="tabular-nums">
+                                <?= h(number_format((float)$commande->total, 2, ',', ' ')) ?> €
+                            </strong>
                         </div>
 
                         <?php if ($estEnAttente) : ?>
-                            <div class="commande-card-actions">
-                                <?= $this->Form->postButton(
-                                    '✓ Valider',
-                                    ['controller' => 'Commandes', 'action' => 'valider', $commande->id],
-                                    ['class' => 'btn-primary btn-block'],
-                                ) ?>
-                            </div>
+                            <?= $this->Form->postButton(
+                                '✓ Valider',
+                                ['controller' => 'Commandes', 'action' => 'valider', $commande->id],
+                                ['class' => 'payet-btn-primary payet-btn-block'],
+                            ) ?>
                         <?php endif; ?>
                     </div>
                 </article>

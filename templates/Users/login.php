@@ -8,30 +8,34 @@
 $this->assign('title', 'Connexion gérant');
 ?>
 
-<section class="login-section">
-    <div class="login-card">
-        <div class="login-badge-icon" aria-hidden="true">🔒</div>
-        <p class="login-tag">Espace gérant • Accès protégé</p>
-        <h1>Le p'tit Payet</h1>
-        <p class="login-subtitle">
+<section class="payet-login-box">
+    <div class="payet-panel">
+        <div class="payet-login-icon" aria-hidden="true">
+            <span class="material-symbols-outlined">lock</span>
+        </div>
+        <p class="payet-login-tag">Espace gérant • Accès protégé</p>
+        <h1 class="font-display-lg">Le p'tit Payet</h1>
+        <p class="payet-confirm-sub">
             Connectez-vous pour gérer les commandes du jour et la carte du snack.
         </p>
 
-        <?= $this->Form->create(null, ['class' => 'login-form']) ?>
-            <div class="form-group">
+        <?= $this->Form->create(null, ['class' => 'payet-login-form']) ?>
+            <div class="payet-form-group">
                 <?= $this->Form->control('email', [
                     'label' => 'Adresse e-mail',
                     'type' => 'email',
+                    'class' => 'payet-input',
                     'required' => true,
                     'placeholder' => 'payet@leptitpayet.re',
                     'autocomplete' => 'username',
                 ]) ?>
             </div>
 
-            <div class="form-group">
+            <div class="payet-form-group">
                 <?= $this->Form->control('password', [
                     'label' => 'Mot de passe',
                     'type' => 'password',
+                    'class' => 'payet-input',
                     'required' => true,
                     'placeholder' => 'Saisir votre mot de passe',
                     'autocomplete' => 'current-password',
@@ -39,14 +43,15 @@ $this->assign('title', 'Connexion gérant');
             </div>
 
             <?= $this->Form->button('Se connecter', [
-                'class' => 'btn-primary btn-block',
+                'class' => 'payet-btn-primary payet-btn-block',
             ]) ?>
         <?= $this->Form->end() ?>
 
-        <div class="login-back">
-            <?= $this->Html->link('← Retour à l\'espace client', ['controller' => 'Plats', 'action' => 'index'], [
-                'class' => 'back-link',
-            ]) ?>
+        <div class="payet-login-back">
+            <a class="payet-back-link" href="<?= $this->Url->build(['controller' => 'Plats', 'action' => 'index']) ?>">
+                <span class="material-symbols-outlined" aria-hidden="true">arrow_back</span>
+                <span>Retour à l'espace client</span>
+            </a>
         </div>
     </div>
 </section>

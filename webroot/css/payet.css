@@ -1,0 +1,1479 @@
+/* =========================================================
+   LE P'TIT PAYET — VARIABLES & STYLES CSS (Option B)
+   ========================================================= */
+
+:root {
+  /* Couleurs principales */
+  --color-primary: #A62515;
+  --color-on-primary: #FFFFFF;
+  --color-primary-container: #C83E2B;
+  --color-on-primary-container: #FFF0EE;
+
+  --color-secondary: #904D00;
+  --color-on-secondary: #FFFFFF;
+  --color-secondary-container: #FE932C;
+  --color-on-secondary-container: #4D2600;
+
+  --color-tertiary: #005D81;
+  --color-on-tertiary: #FFFFFF;
+
+  --color-error: #BA1A1A;
+  --color-on-error: #FFFFFF;
+  --color-error-container: #FFDAD6;
+  --color-on-error-container: #93000A;
+
+  /* Surfaces & Neutres */
+  --color-surface: #FDF9F3;
+  --color-on-surface: #1C1C18;
+  --color-surface-container-lowest: #FFFFFF;
+  --color-surface-container-low: #F7F3ED;
+  --color-surface-container: #F1EDE7;
+  --color-surface-container-high: #EBE8E2;
+  --color-surface-container-highest: #E6E2DC;
+
+  --color-surface-variant: #FFDAD4;
+  --color-on-surface-variant: #59413D;
+  --color-outline: #8D706B;
+  --color-outline-variant: #E1BFB9;
+  --color-inverse-surface: #31302D;
+  --color-inverse-on-surface: #F4F0EA;
+
+  /* Typographie */
+  --font-display: 'Castoro', serif;
+  --font-body: 'Lato', sans-serif;
+
+  /* Espacements */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 12px;
+  --space-lg: 16px;
+  --space-xl: 24px;
+  --space-section: 32px;
+
+  /* Rayons de bordure */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-full: 9999px;
+
+  /* Transitions */
+  --transition-fast: 120ms ease-out;
+}
+
+/* Base */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--color-surface);
+  color: var(--color-on-surface);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 24px;
+  -webkit-font-smoothing: antialiased;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Icônes Material Symbols */
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  font-size: 20px;
+  line-height: 1 !important;
+  overflow: hidden;
+  white-space: nowrap;
+  vertical-align: middle;
+  flex-shrink: 0;
+}
+
+/* Typographie */
+.font-display-lg {
+  font-family: var(--font-display);
+  font-size: 28px;
+  line-height: 34px;
+  font-weight: 700;
+  letter-spacing: -0.25px;
+  margin: 0;
+}
+
+.font-headline-lg {
+  font-family: var(--font-display);
+  font-size: 24px;
+  line-height: 30px;
+  font-weight: 700;
+  margin: 0;
+}
+
+.font-headline-md {
+  font-family: var(--font-display);
+  font-size: 20px;
+  line-height: 26px;
+  font-weight: 700;
+  margin: 0;
+}
+
+.font-title-lg {
+  font-family: var(--font-body);
+  font-size: 18px;
+  line-height: 24px;
+  font-weight: 700;
+  margin: 0;
+}
+
+.font-label-lg {
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 20px;
+  font-weight: 700;
+  letter-spacing: 0.1px;
+}
+
+/* Conteneur principal responsive */
+.payet-container {
+  width: 100%;
+  max-width: 448px;
+  margin: 0 auto;
+  padding: var(--space-lg);
+  flex: 1;
+}
+
+/* En-tête */
+.payet-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background-color: var(--color-surface);
+  border-bottom: 1px solid var(--color-outline-variant);
+}
+
+.payet-header-inner {
+  width: 100%;
+  max-width: 448px;
+  margin: 0 auto;
+  padding: var(--space-md) var(--space-lg);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+}
+
+.payet-brand {
+  text-decoration: none;
+  color: inherit;
+  display: flex;
+  flex-direction: column;
+}
+
+.payet-brand-name {
+  font-family: var(--font-display);
+  font-size: 22px;
+  line-height: 26px;
+  font-weight: 700;
+  color: var(--color-on-surface);
+}
+
+.payet-brand-subtitle {
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--color-on-surface-variant);
+}
+
+.payet-cart-btn {
+  position: relative;
+}
+
+.payet-cart-count {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: var(--radius-full);
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+  font-size: 11px;
+  font-weight: 900;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--color-surface);
+}
+
+/* Bandeau créneaux / paiement espèces */
+.payet-banner-info {
+  width: 100%;
+  border-radius: var(--radius-md);
+  background-color: var(--color-secondary-container);
+  color: var(--color-on-secondary-container);
+  padding: var(--space-md) var(--space-lg);
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  margin-bottom: var(--space-xl);
+}
+
+.payet-banner-info .material-symbols-outlined {
+  font-size: 24px;
+}
+
+.payet-banner-text {
+  display: flex;
+  flex-direction: column;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.payet-banner-text strong {
+  font-weight: 900;
+}
+
+/* En-tête de section */
+.payet-section-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-md);
+  flex-wrap: wrap;
+  margin-bottom: var(--space-lg);
+}
+
+.payet-count-label {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--color-on-surface-variant);
+}
+
+/* Cartes de plats (Écran 1) */
+.payet-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-lg);
+}
+
+.payet-card {
+  background-color: var(--color-surface-container-lowest);
+  border: 1px solid var(--color-outline-variant);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 1px 2px rgba(28, 28, 24, 0.06);
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.payet-card-interactive:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(28, 28, 24, 0.08);
+}
+
+.payet-card-soldout {
+  background-color: var(--color-surface-container);
+  opacity: 0.75;
+}
+
+.payet-card-soldout img {
+  filter: grayscale(100%);
+}
+
+.payet-card-link {
+  text-decoration: none;
+  color: inherit;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.payet-card-media {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  background-color: var(--color-surface-container-low);
+  overflow: hidden;
+}
+
+.payet-card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.payet-card-body {
+  padding: var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  flex: 1;
+}
+
+.payet-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-md);
+}
+
+.payet-card-title {
+  font-family: var(--font-display);
+  font-size: 19px;
+  line-height: 24px;
+  font-weight: 700;
+  margin: 0;
+  color: var(--color-on-surface);
+}
+
+.payet-card-price {
+  font-size: 17px;
+  font-weight: 900;
+  color: var(--color-primary);
+  white-space: nowrap;
+}
+
+.payet-card-desc {
+  margin: 0;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--color-on-surface-variant);
+}
+
+.payet-card-actions {
+  padding: 0 var(--space-lg) var(--space-md);
+}
+
+.payet-card-actions form {
+  margin: 0;
+}
+
+.payet-card-allergens-strip {
+  padding: var(--space-sm) var(--space-lg) var(--space-md);
+  border-top: 1px solid var(--color-surface-container-high);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--color-on-surface-variant);
+}
+
+.payet-card-allergens-strip .material-symbols-outlined {
+  font-size: 15px;
+  color: var(--color-primary);
+}
+
+.payet-chip-mini {
+  background-color: var(--color-surface-container-low);
+  border: 1px solid var(--color-outline-variant);
+  border-radius: var(--radius-full);
+  padding: 2px 8px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--color-on-surface-variant);
+}
+
+/* Boutons */
+.payet-btn-primary {
+  min-height: 48px;
+  padding: var(--space-md) var(--space-xl);
+  border-radius: var(--radius-full);
+  border: none;
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  cursor: pointer;
+  text-decoration: none;
+  transition: background-color var(--transition-fast), transform var(--transition-fast);
+}
+
+.payet-btn-primary:hover {
+  background-color: var(--color-primary-container);
+}
+
+.payet-btn-primary:disabled {
+  background-color: var(--color-surface-container-highest);
+  color: var(--color-on-surface-variant);
+  cursor: not-allowed;
+}
+
+.payet-btn-secondary {
+  min-height: 48px;
+  padding: var(--space-md) var(--space-lg);
+  border-radius: var(--radius-full);
+  border: 1px solid var(--color-outline-variant);
+  background-color: var(--color-surface-container-lowest);
+  color: var(--color-on-surface);
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  cursor: pointer;
+  text-decoration: none;
+  transition: background-color var(--transition-fast);
+}
+
+.payet-btn-secondary:hover {
+  background-color: var(--color-surface-container);
+}
+
+.payet-btn-disabled {
+  min-height: 48px;
+  padding: var(--space-md) var(--space-lg);
+  border-radius: var(--radius-full);
+  border: none;
+  background-color: var(--color-surface-container-highest);
+  color: var(--color-on-surface-variant);
+  font-weight: 700;
+  cursor: not-allowed;
+}
+
+.payet-btn-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--color-outline-variant);
+  background-color: var(--color-surface-container-lowest);
+  color: var(--color-on-surface);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color var(--transition-fast);
+}
+
+.payet-btn-icon:hover {
+  background-color: var(--color-surface-container);
+}
+
+.payet-btn-block {
+  width: 100%;
+}
+
+.payet-sticky-bar {
+  position: sticky;
+  bottom: var(--space-md);
+  margin-top: var(--space-xl);
+  z-index: 15;
+}
+
+.payet-sticky-bar .payet-btn-primary {
+  box-shadow: 0 8px 20px rgba(166, 37, 21, 0.28);
+}
+
+/* Navigation de retour */
+.payet-subnav {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  margin-bottom: var(--space-lg);
+}
+
+.payet-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  text-decoration: none;
+  color: var(--color-primary);
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.payet-back-link:hover {
+  text-decoration: underline;
+}
+
+/* Fiche d'un plat (Écran 2) */
+.payet-detail-card {
+  background-color: var(--color-surface-container-lowest);
+  border: 1px solid var(--color-outline-variant);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 1fr;
+  box-shadow: 0 1px 2px rgba(28, 28, 24, 0.06);
+}
+
+.payet-detail-media {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  background-color: var(--color-surface-container-low);
+}
+
+.payet-detail-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.payet-detail-content {
+  padding: var(--space-xl) var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+.payet-detail-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-md);
+}
+
+.payet-detail-price {
+  font-size: 22px;
+  font-weight: 900;
+  color: var(--color-primary);
+  white-space: nowrap;
+}
+
+.payet-detail-desc {
+  margin: 0;
+  color: var(--color-on-surface);
+}
+
+.payet-detail-desc--empty {
+  color: var(--color-on-surface-variant);
+  font-style: italic;
+}
+
+.payet-meta-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+.payet-meta-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background-color: var(--color-surface-container-low);
+  border: 1px solid var(--color-outline-variant);
+  color: var(--color-on-surface-variant);
+  border-radius: var(--radius-full);
+  padding: 5px 12px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.payet-meta-pill .material-symbols-outlined {
+  font-size: 16px;
+}
+
+/* Encart allergènes */
+.payet-allergen-box {
+  background-color: var(--color-surface-variant);
+  border: 1px solid var(--color-outline-variant);
+  border-radius: var(--radius-lg);
+  padding: var(--space-lg);
+  color: var(--color-on-surface-variant);
+}
+
+.payet-allergen-title {
+  margin: 0 0 var(--space-sm);
+  font-size: 15px;
+  font-weight: 900;
+  color: var(--color-on-error-container);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.payet-allergen-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 var(--space-md);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+.payet-allergen-chip {
+  background-color: var(--color-surface-container-lowest);
+  border: 1px solid var(--color-outline-variant);
+  color: var(--color-on-error-container);
+  border-radius: var(--radius-full);
+  padding: 4px 12px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.payet-allergen-note {
+  margin: 0;
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.payet-detail-actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.payet-detail-actions form {
+  margin: 0;
+}
+
+/* Panier (Écran 3) */
+.payet-cart-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  margin-bottom: var(--space-xl);
+}
+
+.payet-cart-item {
+  background-color: var(--color-surface-container-lowest);
+  border: 1px solid var(--color-outline-variant);
+  border-radius: var(--radius-lg);
+  padding: var(--space-md);
+  display: flex;
+  gap: var(--space-md);
+  align-items: flex-start;
+}
+
+.payet-cart-thumb {
+  width: 72px;
+  height: 72px;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background-color: var(--color-surface-container-low);
+  flex-shrink: 0;
+}
+
+.payet-cart-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.payet-cart-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.payet-cart-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--space-sm);
+}
+
+.payet-cart-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.payet-cart-title a {
+  color: var(--color-on-surface);
+  text-decoration: none;
+}
+
+.payet-cart-title a:hover {
+  text-decoration: underline;
+}
+
+.payet-cart-subtotal {
+  font-weight: 900;
+  color: var(--color-primary);
+  white-space: nowrap;
+}
+
+.payet-cart-unit {
+  font-size: 13px;
+  color: var(--color-on-surface-variant);
+}
+
+.payet-cart-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  margin-top: var(--space-sm);
+  flex-wrap: wrap;
+}
+
+.payet-qty-stepper {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  background-color: var(--color-surface-container-low);
+  border: 1px solid var(--color-outline-variant);
+  border-radius: var(--radius-full);
+  padding: 3px;
+}
+
+.payet-qty-stepper form {
+  margin: 0;
+}
+
+.payet-qty-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-full);
+  border: none;
+  background-color: var(--color-surface-container-lowest);
+  color: var(--color-on-surface);
+  font-size: 18px;
+  font-weight: 900;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.payet-qty-btn:hover {
+  background-color: var(--color-surface-container-high);
+}
+
+.payet-qty-value {
+  min-width: 28px;
+  text-align: center;
+  font-weight: 900;
+  font-size: 15px;
+}
+
+.payet-btn-remove {
+  background: none;
+  border: none;
+  color: var(--color-on-surface-variant);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 6px 8px;
+  text-decoration: underline;
+}
+
+.payet-btn-remove:hover {
+  color: var(--color-primary);
+}
+
+.payet-summary-card {
+  background-color: var(--color-surface-container-lowest);
+  border: 1px solid var(--color-outline-variant);
+  border-radius: var(--radius-lg);
+  padding: var(--space-xl) var(--space-lg);
+}
+
+.payet-total-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 18px;
+  font-weight: 700;
+  padding-bottom: var(--space-md);
+  border-bottom: 1px solid var(--color-outline-variant);
+}
+
+.payet-total-value {
+  font-size: 22px;
+  font-weight: 900;
+  color: var(--color-primary);
+}
+
+.payet-cash-note {
+  margin: var(--space-md) 0 var(--space-lg);
+  font-size: 14px;
+  color: var(--color-on-surface-variant);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.payet-stack-actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+/* Champs de formulaire & Validation (Écrans 4, 6, 9) */
+.payet-checkout-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-xl);
+}
+
+.payet-panel {
+  background-color: var(--color-surface-container-lowest);
+  border: 1px solid var(--color-outline-variant);
+  border-radius: var(--radius-lg);
+  padding: var(--space-xl) var(--space-lg);
+}
+
+.payet-panel h2 {
+  margin: 0 0 var(--space-lg);
+}
+
+.payet-form-group {
+  margin-bottom: var(--space-lg);
+}
+
+.payet-form-group label {
+  display: block;
+  font-weight: 700;
+  font-size: 14px;
+  margin-bottom: 6px;
+  color: var(--color-on-surface);
+}
+
+.payet-input {
+  width: 100%;
+  min-height: 48px;
+  padding: var(--space-md) var(--space-lg);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-outline-variant);
+  background-color: var(--color-surface-container-lowest);
+  color: var(--color-on-surface);
+  font-family: var(--font-body);
+  font-size: 16px;
+}
+
+.payet-input:focus {
+  outline: 2px solid var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+textarea.payet-input {
+  min-height: 110px;
+  resize: vertical;
+}
+
+.error-message {
+  margin-top: 6px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--color-error);
+}
+
+.payet-rgpd-box {
+  background-color: var(--color-surface-container-low);
+  border: 1px solid var(--color-outline-variant);
+  border-radius: var(--radius-md);
+  padding: var(--space-md);
+  font-size: 13px;
+  line-height: 19px;
+  color: var(--color-on-surface-variant);
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-lg);
+}
+
+.payet-alert-error {
+  background-color: var(--color-error-container);
+  color: var(--color-on-error-container);
+  border: 1px solid var(--color-outline-variant);
+  border-radius: var(--radius-md);
+  padding: var(--space-lg);
+  margin-bottom: var(--space-xl);
+}
+
+.payet-alert-error p {
+  margin: 6px 0 0;
+  font-size: 14px;
+}
+
+.payet-recap-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 var(--space-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.payet-recap-row {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-md);
+  font-size: 15px;
+}
+
+.payet-recap-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  border-top: 1px solid var(--color-outline-variant);
+  padding-top: var(--space-md);
+  margin-bottom: var(--space-lg);
+  font-weight: 700;
+}
+
+.payet-recap-total strong {
+  font-size: 20px;
+  font-weight: 900;
+  color: var(--color-primary);
+}
+
+/* Confirmation (Écran 5) */
+.payet-narrow {
+  max-width: 520px;
+  margin: 0 auto;
+}
+
+.payet-confirm-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-lg);
+}
+
+.payet-confirm-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: var(--radius-full);
+  background-color: var(--color-secondary-container);
+  color: var(--color-on-secondary-container);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.payet-confirm-icon .material-symbols-outlined {
+  font-size: 28px;
+}
+
+.payet-confirm-sub {
+  margin: var(--space-sm) 0 var(--space-xl);
+  color: var(--color-on-surface-variant);
+}
+
+.payet-confirm-recap {
+  background-color: var(--color-surface-container-low);
+  border: 1px solid var(--color-outline-variant);
+  border-radius: var(--radius-md);
+  padding: var(--space-lg);
+  margin-bottom: var(--space-xl);
+}
+
+.payet-confirm-client {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--space-md);
+  padding-bottom: var(--space-md);
+  margin-bottom: var(--space-md);
+  border-bottom: 1px solid var(--color-outline-variant);
+}
+
+.payet-confirm-phone {
+  font-size: 13px;
+  color: var(--color-on-surface-variant);
+}
+
+/* Badges de statut */
+.payet-badge-pending {
+  background-color: var(--color-secondary-container);
+  color: var(--color-on-secondary-container);
+  padding: var(--space-xs) var(--space-md);
+  border-radius: var(--radius-full);
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.payet-badge-validated {
+  background-color: var(--color-tertiary);
+  color: var(--color-on-tertiary);
+  padding: var(--space-xs) var(--space-md);
+  border-radius: var(--radius-full);
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.payet-badge-soldout {
+  background-color: var(--color-inverse-surface);
+  color: var(--color-inverse-on-surface);
+  padding: var(--space-xs) var(--space-md);
+  border-radius: var(--radius-full);
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.payet-badge-refused {
+  background-color: var(--color-error-container);
+  color: var(--color-on-error-container);
+  padding: var(--space-xs) var(--space-md);
+  border-radius: var(--radius-full);
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* État vide */
+.payet-empty-box {
+  background-color: var(--color-surface-container-lowest);
+  border: 1px solid var(--color-outline-variant);
+  border-radius: var(--radius-lg);
+  padding: var(--space-section) var(--space-lg);
+  text-align: center;
+}
+
+.payet-empty-box h2 {
+  color: var(--color-primary);
+  margin-bottom: var(--space-sm);
+}
+
+.payet-empty-box p {
+  margin: 0 0 var(--space-lg);
+  color: var(--color-on-surface-variant);
+}
+
+/* Connexion gérant (Écran 6) */
+.payet-login-box {
+  max-width: 420px;
+  margin: var(--space-lg) auto;
+  text-align: center;
+}
+
+.payet-login-icon {
+  width: 56px;
+  height: 56px;
+  margin: 0 auto var(--space-md);
+  border-radius: var(--radius-full);
+  background-color: var(--color-surface-variant);
+  color: var(--color-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.payet-login-icon .material-symbols-outlined {
+  font-size: 28px;
+}
+
+.payet-login-tag {
+  margin: 0 0 4px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+.payet-login-form {
+  text-align: left;
+  margin-top: var(--space-xl);
+}
+
+.payet-login-back {
+  margin-top: var(--space-lg);
+}
+
+/* Espace gérant — Navigation & Écrans 7, 8, 9 */
+.payet-gestion-nav {
+  background-color: var(--color-surface-container-lowest);
+  border: 1px solid var(--color-outline-variant);
+  border-radius: var(--radius-full);
+  padding: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  flex-wrap: wrap;
+  margin-bottom: var(--space-xl);
+}
+
+.payet-gestion-tabs {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.payet-gestion-tab {
+  min-height: 40px;
+  padding: 8px 14px;
+  border-radius: var(--radius-full);
+  text-decoration: none;
+  color: var(--color-on-surface-variant);
+  font-size: 14px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.payet-gestion-tab:hover {
+  background-color: var(--color-surface-container-low);
+}
+
+.payet-gestion-tab.is-active {
+  background-color: var(--color-surface-variant);
+  color: var(--color-primary);
+}
+
+.payet-gestion-nav form {
+  margin: 0;
+}
+
+.payet-logout-btn {
+  min-height: 40px;
+  padding: 8px 14px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--color-outline-variant);
+  background-color: var(--color-surface-container-low);
+  color: var(--color-on-surface);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.payet-logout-btn:hover {
+  background-color: var(--color-surface-container-high);
+}
+
+.payet-refresh-note {
+  margin: 2px 0 0;
+  font-size: 13px;
+  color: var(--color-on-surface-variant);
+}
+
+.payet-order-card {
+  padding: var(--space-lg);
+  gap: var(--space-md);
+}
+
+.payet-order-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--space-md);
+}
+
+.payet-order-identity {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  flex-wrap: wrap;
+}
+
+.payet-order-num {
+  background-color: var(--color-surface-container);
+  border-radius: var(--radius-sm);
+  padding: 2px 8px;
+  font-size: 12px;
+  font-weight: 900;
+}
+
+.payet-order-meta {
+  margin-top: 4px;
+  font-size: 13px;
+  color: var(--color-on-surface-variant);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.payet-tel-link {
+  color: var(--color-primary);
+  font-weight: 700;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.payet-order-lines {
+  list-style: none;
+  padding: var(--space-md) 0;
+  margin: 0;
+  border-top: 1px solid var(--color-surface-container-high);
+  border-bottom: 1px solid var(--color-surface-container-high);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.payet-order-line {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-md);
+  font-size: 14px;
+}
+
+.payet-order-footer {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.payet-order-footer form {
+  margin: 0;
+}
+
+.payet-order-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-weight: 700;
+}
+
+.payet-order-total strong {
+  font-size: 18px;
+  font-weight: 900;
+  color: var(--color-primary);
+}
+
+/* Écran 8 — Gestion de la carte */
+.payet-menu-row-card {
+  padding: var(--space-lg);
+  gap: var(--space-md);
+}
+
+.payet-menu-row-card.is-active {
+  border-color: var(--color-primary);
+}
+
+.payet-menu-row-main {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+.payet-menu-row-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.payet-menu-row-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.payet-menu-row-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  padding-top: var(--space-md);
+  border-top: 1px solid var(--color-surface-container-high);
+  flex-wrap: wrap;
+}
+
+.payet-menu-row-toggle form {
+  margin: 0;
+}
+
+.payet-toggle-pill {
+  min-height: 40px;
+  padding: 8px 16px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--color-outline-variant);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.payet-toggle-pill.is-on {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.payet-toggle-pill.is-off {
+  background-color: var(--color-surface-container-low);
+  color: var(--color-on-surface);
+}
+
+/* Écran 9 — Formulaire fiche repas */
+.payet-photo-preview {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background-color: var(--color-surface-container-low);
+  margin-bottom: var(--space-lg);
+}
+
+.payet-allergen-fieldset {
+  border: 1px solid var(--color-outline-variant);
+  border-radius: var(--radius-md);
+  padding: var(--space-md) var(--space-lg) var(--space-lg);
+  margin: 0 0 var(--space-xl);
+}
+
+.payet-allergen-fieldset legend {
+  font-weight: 700;
+  font-size: 14px;
+  padding: 0 6px;
+}
+
+.payet-allergen-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-sm);
+  margin-top: var(--space-sm);
+}
+
+.payet-allergen-option {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: 10px 12px;
+  border: 1px solid var(--color-outline-variant);
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.payet-allergen-option input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--color-primary);
+  margin: 0;
+}
+
+/* Messages Flash */
+.message {
+  padding: var(--space-md) var(--space-lg);
+  border-radius: var(--radius-md);
+  margin-bottom: var(--space-lg);
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.message.success {
+  background-color: #E6F4EA;
+  color: #137333;
+  border: 1px solid #CEEAD6;
+}
+
+.message.error {
+  background-color: var(--color-error-container);
+  color: var(--color-on-error-container);
+  border: 1px solid var(--color-outline-variant);
+}
+
+.message.info {
+  background-color: var(--color-secondary-container);
+  color: var(--color-on-secondary-container);
+}
+
+/* Pied de page */
+.payet-footer {
+  border-top: 1px solid var(--color-outline-variant);
+  background-color: var(--color-surface);
+  padding: var(--space-lg);
+  text-align: center;
+  font-size: 13px;
+  color: var(--color-on-surface-variant);
+}
+
+.payet-footer p {
+  margin: 0;
+}
+
+.payet-footer-gerant {
+  margin-top: 8px !important;
+}
+
+.payet-footer-gerant a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--color-on-surface-variant);
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.payet-footer-gerant a:hover {
+  color: var(--color-primary);
+  text-decoration: underline;
+}
+
+/* =========================================================
+   RESPONSIVE TABLETTE (768px+) & PC (1024px+)
+   ========================================================= */
+@media (min-width: 768px) {
+  .payet-container,
+  .payet-header-inner {
+    max-width: 960px;
+    padding: var(--space-xl);
+  }
+
+  .payet-header-inner {
+    padding-top: var(--space-md);
+    padding-bottom: var(--space-md);
+  }
+
+  .payet-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-xl);
+  }
+
+  .payet-checkout-grid {
+    grid-template-columns: 1.25fr 1fr;
+    align-items: start;
+  }
+
+  .payet-allergen-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .font-display-lg {
+    font-size: 36px;
+    line-height: 42px;
+    letter-spacing: -0.5px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .payet-container,
+  .payet-header-inner {
+    max-width: 1152px;
+    padding: var(--space-section);
+  }
+
+  .payet-header-inner {
+    padding-top: var(--space-md);
+    padding-bottom: var(--space-md);
+  }
+
+  .payet-grid-3 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .payet-detail-card {
+    grid-template-columns: 1.05fr 1fr;
+  }
+
+  .payet-detail-media {
+    aspect-ratio: auto;
+    min-height: 360px;
+  }
+}

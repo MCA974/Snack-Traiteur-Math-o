@@ -8,75 +8,82 @@
 
 $this->assign('title', $plat->nom);
 
-$imagePath = !empty($plat->photo)
-    ? 'plats/' . $plat->photo
-    : 'plat-defaut.svg';
-
+$imagePath = !empty($plat->photo) ? 'plats/' . $plat->photo : 'plat-defaut.svg';
 $allergenes = is_array($plat->allergenes) ? $plat->allergenes : [];
 ?>
 
-<nav class="subpage-nav" aria-label="Navigation de la fiche plat">
-    <?= $this->Html->link('← Retour à la carte du jour', ['controller' => 'Plats', 'action' => 'index'], [
-        'class' => 'back-link',
-    ]) ?>
+<nav class="payet-subnav" aria-label="Navigation de la fiche plat">
+    <a class="payet-back-link" href="<?= $this->Url->build(['controller' => 'Plats', 'action' => 'index']) ?>">
+        <span class="material-symbols-outlined" aria-hidden="true">arrow_back</span>
+        <span>Retour à la carte du jour</span>
+    </a>
 </nav>
 
-<article class="plat-detail">
-    <div class="plat-detail-media">
+<article class="payet-detail-card">
+    <div class="payet-detail-media">
         <?= $this->Html->image($imagePath, [
             'alt' => h($plat->nom),
-            'class' => 'plat-detail-img',
+            'class' => 'payet-detail-img',
         ]) ?>
     </div>
 
-    <div class="plat-detail-content">
-        <div class="plat-detail-header">
-            <h1 class="plat-detail-title"><?= h($plat->nom) ?></h1>
-            <span class="plat-detail-price">
+    <div class="payet-detail-content">
+        <div class="payet-detail-header">
+            <h1 class="font-headline-lg"><?= h($plat->nom) ?></h1>
+            <span class="payet-detail-price tabular-nums">
                 <?= h(number_format((float)$plat->prix, 2, ',', ' ')) ?> €
             </span>
         </div>
 
         <?php if (!empty($plat->description)) : ?>
-            <p class="plat-detail-desc"><?= h($plat->description) ?></p>
+            <p class="payet-detail-desc"><?= h($plat->description) ?></p>
         <?php else : ?>
-            <p class="plat-detail-desc plat-detail-desc--empty">Aucune description complémentaire.</p>
+            <p class="payet-detail-desc payet-detail-desc--empty">Aucune description complémentaire.</p>
         <?php endif; ?>
 
-        <div class="plat-meta-badges">
-            <span class="meta-pill">Fait maison le matin</span>
-            <span class="meta-pill">Paiement en espèces au retrait</span>
+        <div class="payet-meta-pills">
+            <span class="payet-meta-pill">
+                <span class="material-symbols-outlined" aria-hidden="true">restaurant</span>
+                <span>Fait maison le matin</span>
+            </span>
+            <span class="payet-meta-pill">
+                <span class="material-symbols-outlined" aria-hidden="true">payments</span>
+                <span>Espèces au retrait</span>
+            </span>
         </div>
 
-        <section class="allergenes-box" aria-labelledby="allergenes-title">
-            <h2 id="allergenes-title" class="allergenes-title">Allergènes présents</h2>
+        <section class="payet-allergen-box" aria-labelledby="allergenes-title">
+            <h2 id="allergenes-title" class="payet-allergen-title">
+                <span class="material-symbols-outlined" aria-hidden="true">warning</span>
+                <span>Allergènes présents</span>
+            </h2>
 
             <?php if (!empty($allergenes)) : ?>
-                <ul class="allergenes-list">
+                <ul class="payet-allergen-list">
                     <?php foreach ($allergenes as $allergene) : ?>
-                        <li class="allergene-badge"><?= h((string)$allergene) ?></li>
+                        <li class="payet-allergen-chip"><?= h((string)$allergene) ?></li>
                     <?php endforeach; ?>
                 </ul>
             <?php else : ?>
-                <p class="allergenes-none">Aucun allergène déclaré sur cette fiche.</p>
+                <p class="payet-allergen-note">Aucun allergène déclaré sur cette fiche.</p>
             <?php endif; ?>
 
-            <p class="allergenes-note">
+            <p class="payet-allergen-note">
                 En cas d'allergie sévère, demandez conseil à M. Payet au comptoir avant de commander.
             </p>
         </section>
 
-        <div class="plat-detail-actions">
+        <div class="payet-detail-actions">
             <?= $this->Form->postButton(
                 sprintf('Ajouter au panier • %s €', number_format((float)$plat->prix, 2, ',', ' ')),
                 ['controller' => 'Panier', 'action' => 'ajouter', $plat->id],
                 [
                     'data' => ['redirect' => 'panier'],
-                    'class' => 'btn-primary btn-block',
-                ]
+                    'class' => 'payet-btn-primary payet-btn-block tabular-nums',
+                ],
             ) ?>
-            <?= $this->Html->link('← Retour à la carte', ['controller' => 'Plats', 'action' => 'index'], [
-                'class' => 'btn-secondary btn-block',
+            <?= $this->Html->link('Retour à la carte', ['controller' => 'Plats', 'action' => 'index'], [
+                'class' => 'payet-btn-secondary payet-btn-block',
             ]) ?>
         </div>
     </div>
