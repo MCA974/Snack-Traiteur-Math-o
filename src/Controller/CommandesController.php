@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 namespace App\Controller;
 
+use Cake\Event\EventInterface;
 use Cake\Http\Response;
 use RuntimeException;
 
@@ -11,6 +12,19 @@ use RuntimeException;
  */
 class CommandesController extends AppController
 {
+    /**
+     * Déclare les actions publiques de passage et confirmation de commande (RT2).
+     *
+     * @param \Cake\Event\EventInterface<\Cake\Controller\Controller> $event Événement CakePHP.
+     * @return void
+     */
+    public function beforeFilter(EventInterface $event): void
+    {
+        parent::beforeFilter($event);
+
+        $this->Authentication->allowUnauthenticated(['add', 'confirmation']);
+    }
+
     /**
      * Affiche le formulaire de validation de commande et enregistre la commande (écran 4).
      *

@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 namespace App\Controller;
 
+use Cake\Event\EventInterface;
 use Cake\Http\Response;
 
 /**
@@ -10,6 +11,19 @@ use Cake\Http\Response;
  */
 class PanierController extends AppController
 {
+    /**
+     * Déclare les actions publiques du panier (RT2).
+     *
+     * @param \Cake\Event\EventInterface<\Cake\Controller\Controller> $event Événement CakePHP.
+     * @return void
+     */
+    public function beforeFilter(EventInterface $event): void
+    {
+        parent::beforeFilter($event);
+
+        $this->Authentication->allowUnauthenticated(['index', 'ajouter', 'modifier', 'retirer']);
+    }
+
     /**
      * Affiche le contenu du panier et le total calculé côté serveur (écran 3).
      *

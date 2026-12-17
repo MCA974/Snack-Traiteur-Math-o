@@ -4,10 +4,12 @@
  *
  * @var \App\View\AppView $this
  * @var int|null $panierCount
+ * @var bool|null $gerantConnecte
  */
 
 $siteTitle = "Le p'tit Payet";
 $nbArticlesPanier = $panierCount ?? 0;
+$estGerant = $gerantConnecte ?? false;
 ?>
 <!DOCTYPE html>
 <html lang="fr">
@@ -48,6 +50,13 @@ $nbArticlesPanier = $panierCount ?? 0;
 
     <footer class="site-footer">
         <p>Le p'tit Payet — Paiement en espèces uniquement au retrait</p>
+        <p class="footer-gerant">
+            <?php if ($estGerant) : ?>
+                <?= $this->Html->link('Espace gérant', ['controller' => 'Users', 'action' => 'index']) ?>
+            <?php else : ?>
+                <?= $this->Html->link('Accès gérant', ['controller' => 'Users', 'action' => 'login']) ?>
+            <?php endif; ?>
+        </p>
     </footer>
 </body>
 </html>

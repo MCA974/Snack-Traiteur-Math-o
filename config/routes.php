@@ -81,6 +81,13 @@ return function (RouteBuilder $routes): void {
             ->setPatterns(['id' => '[0-9]+']);
 
         /*
+         * Espace gérant de M. Payet : connexion et tableau de bord (US9).
+         */
+        $builder->connect('/gestion', ['controller' => 'Users', 'action' => 'index']);
+        $builder->connect('/gestion/connexion', ['controller' => 'Users', 'action' => 'login']);
+        $builder->connect('/gestion/deconnexion', ['controller' => 'Users', 'action' => 'logout']);
+
+        /*
          * ...and connect the rest of 'Pages' controller's URLs.
          */
         $builder->connect('/pages/*', 'Pages::display');

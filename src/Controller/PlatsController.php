@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 namespace App\Controller;
 
+use Cake\Event\EventInterface;
 use Cake\Http\Exception\NotFoundException;
 
 /**
@@ -10,6 +11,19 @@ use Cake\Http\Exception\NotFoundException;
  */
 class PlatsController extends AppController
 {
+    /**
+     * Déclare les actions publiques côté client (RT2).
+     *
+     * @param \Cake\Event\EventInterface<\Cake\Controller\Controller> $event Événement CakePHP.
+     * @return void
+     */
+    public function beforeFilter(EventInterface $event): void
+    {
+        parent::beforeFilter($event);
+
+        $this->Authentication->allowUnauthenticated(['index', 'view']);
+    }
+
     /**
      * Affiche la carte du jour (écran d'accueil client, US1 & US2).
      *

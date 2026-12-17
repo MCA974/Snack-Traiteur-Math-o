@@ -25,6 +25,7 @@ use Cake\Event\EventInterface;
  * Add your application-wide methods in the class below, your controllers
  * will inherit them.
  *
+ * @property \Authentication\Controller\Component\AuthenticationComponent $Authentication
  * @link https://book.cakephp.org/5/en/controllers.html#the-app-controller
  */
 class AppController extends Controller
@@ -43,6 +44,7 @@ class AppController extends Controller
         parent::initialize();
 
         $this->loadComponent('Flash');
+        $this->loadComponent('Authentication.Authentication');
 
         /*
          * Enable the following component for recommended CakePHP form protection settings.
@@ -52,7 +54,7 @@ class AppController extends Controller
     }
 
     /**
-     * Transmet le nombre d'articles du panier à toutes les vues avant le rendu.
+     * Transmet le compteur du panier et l'état de connexion gérant à toutes les vues.
      *
      * @param \Cake\Event\EventInterface<\Cake\Controller\Controller> $event Événement CakePHP.
      * @return void
@@ -67,6 +69,8 @@ class AppController extends Controller
             $panierCount += max(0, (int)$quantite);
         }
 
-        $this->set(compact('panierCount'));
+        $gerantConnecte = $this->request->getAttribute('identity') !== null;
+
+        $this->set(compact('panierCount', 'gerantConnecte'));
     }
 }
