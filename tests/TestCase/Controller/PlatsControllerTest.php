@@ -19,6 +19,7 @@ class PlatsControllerTest extends TestCase
      * @var array<string>
      */
     protected array $fixtures = [
+        'app.Users',
         'app.Plats',
         'app.CarteDuJour',
     ];
@@ -106,5 +107,72 @@ class PlatsControllerTest extends TestCase
 
         $this->get('/plats/view/abc');
         $this->assertResponseCode(404);
+    }
+
+    /**
+     * Vérifie que la création et modification de fiches repas exigent la connexion gérant (US9).
+     *
+     * @return void
+     */
+    public function testAjoutEtModificationExigentConnexion(): void
+    {
+        $this->get('/gestion/plats/ajouter');
+        $this->assertRedirectContains('/gestion/connexion');
+
+        $this->get('/gestion/plats/modifier/1');
+        $this->assertRedirectContains('/gestion/connexion');
+    }
+
+    /**
+     * Vérifie la création d'une fiche repas avec prix, description et allergènes (critère US13).
+     *
+     * @return void
+     */
+    public function testGerantCreeFicheRepas(): void
+    {
+        $this->session(['Auth' => ['id' => 1, 'email' => 'payet@leptitpayet.re']]);
+        $this->enableCsrfToken();
+
+        $this->post('/gestion/plats/ajouter', [
+            'nom' => 'Shop suey poulet',
+            'prix' => '12.00',
+            'description' => 'Sauté de légumes croquants et poulet.',
+            'allergenes' => ['Soja', 'Gluten'],
+        ]);
+
+        $this->assertRedirect(['controller' => 'CarteDuJour', 'action' => 'index']);
+
+        $plat = $this->getTableLocator()->get('Plats')
+            ->find()
+            ->where(['nom' => 'Shop suey poulet'])
+            ->firstOrFail();
+
+        $this->assertSame(12.0, (float)$plat->prix);
+        $this->assertSame(['Soja', 'Gluten'], $plat->allergenes);
+    }
+
+    /**
+     * Vérifie que la modification du prix met à jour l'affichage client (critère US13).
+     *
+     * @return void
+     */
+    public function testGerantModifiePrixEtAllergenes(): void
+    {
+        $this->session(['Auth' => ['id' => 1, 'email' => 'payet@leptitpayet.re']]);
+        $this->enableCsrfToken();
+
+        $this->post('/gestion/plats/modifier/1', [
+            'nom' => 'Rougail saucisses & riz',
+            'prix' => '12,50',
+            'description' => 'Recette traditionnelle.',
+            'allergenes' => ['Gluten'],
+        ]);
+
+        $this->assertRedirect(['controller' => 'CarteDuJour', 'action' => 'index']);
+
+        $this->get('/plats/view/1');
+        $this->assertResponseOk();
+        $this->assertResponseContains('12,50 €');
+        $this->assertResponseContains('Recette traditionnelle.');
     }
 }

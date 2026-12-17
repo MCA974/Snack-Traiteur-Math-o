@@ -1,0 +1,6 @@
+# Interdit l'exécution de scripts PHP dans le dossier des photos de plats.
+<FilesMatch "\.(php|phtml|php[0-9]|phar)$">
+    Require all denied
+</FilesMatch>
+Options -ExecCGI
+RemoveHandler .php .phtml .php8

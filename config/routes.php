@@ -81,11 +81,19 @@ return function (RouteBuilder $routes): void {
             ->setPatterns(['id' => '[0-9]+']);
 
         /*
-         * Espace gérant de M. Payet : connexion, commandes du jour et validation (US9, US10, US11).
+         * Espace gérant de M. Payet : connexion, commandes du jour et gestion carte/plats (US9-US14).
          */
         $builder->connect('/gestion', ['controller' => 'Commandes', 'action' => 'index']);
         $builder->connect('/gestion/commandes', ['controller' => 'Commandes', 'action' => 'index']);
         $builder->connect('/gestion/commandes/valider/{id}', ['controller' => 'Commandes', 'action' => 'valider'])
+            ->setPass(['id'])
+            ->setPatterns(['id' => '[0-9]+']);
+        $builder->connect('/gestion/carte', ['controller' => 'CarteDuJour', 'action' => 'index']);
+        $builder->connect('/gestion/carte/basculer/{id}', ['controller' => 'CarteDuJour', 'action' => 'basculer'])
+            ->setPass(['id'])
+            ->setPatterns(['id' => '[0-9]+']);
+        $builder->connect('/gestion/plats/ajouter', ['controller' => 'Plats', 'action' => 'add']);
+        $builder->connect('/gestion/plats/modifier/{id}', ['controller' => 'Plats', 'action' => 'edit'])
             ->setPass(['id'])
             ->setPatterns(['id' => '[0-9]+']);
         $builder->connect('/gestion/connexion', ['controller' => 'Users', 'action' => 'login']);

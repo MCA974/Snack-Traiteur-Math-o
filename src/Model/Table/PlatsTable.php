@@ -17,6 +17,28 @@ use Cake\Validation\Validator;
 class PlatsTable extends Table
 {
     /**
+     * Liste des allergènes disponibles dans le formulaire de fiche repas (écran 9).
+     *
+     * @var array<string>
+     */
+    public const ALLERGENES_DISPONIBLES = [
+        'Gluten',
+        'Lait',
+        'Œufs',
+        'Céleri',
+        'Arachides',
+        'Moutarde',
+        'Crustacés',
+        'Poissons',
+        'Soja',
+        'Fruits à coque',
+        'Graines de sésame',
+        'Sulfites',
+        'Lupin',
+        'Mollusques',
+    ];
+
+    /**
      * Initialise la table, les comportements et les associations.
      *
      * @param array<string, mixed> $config Configuration de la table.
@@ -60,8 +82,8 @@ class PlatsTable extends Table
     {
         $validator
             ->scalar('nom')
-            ->maxLength('nom', 150)
-            ->requirePresence('nom', 'create')
+            ->maxLength('nom', 150, 'Le nom du plat ne peut pas dépasser 150 caractères.')
+            ->requirePresence('nom', 'create', 'Le nom du plat est obligatoire.')
             ->notEmptyString('nom', 'Le nom du plat est obligatoire.');
 
         $validator
@@ -69,9 +91,9 @@ class PlatsTable extends Table
             ->allowEmptyString('description');
 
         $validator
-            ->decimal('prix')
+            ->decimal('prix', null, 'Veuillez saisir un prix valide (ex. 11.50).')
             ->greaterThan('prix', 0, 'Le prix doit être supérieur à 0 €.')
-            ->requirePresence('prix', 'create')
+            ->requirePresence('prix', 'create', 'Le prix du plat est obligatoire.')
             ->notEmptyString('prix', 'Le prix du plat est obligatoire.');
 
         $validator

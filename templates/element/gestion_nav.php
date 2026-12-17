@@ -17,7 +17,12 @@ $ongletActif = $actif ?? 'commandes';
             ['class' => 'gestion-tab' . ($ongletActif === 'commandes' ? ' is-active' : '')],
         ) ?>
         <?= $this->Html->link(
-            '🍽️ Carte client',
+            '🍽️ Carte du jour',
+            ['controller' => 'CarteDuJour', 'action' => 'index'],
+            ['class' => 'gestion-tab' . ($ongletActif === 'carte' ? ' is-active' : '')],
+        ) ?>
+        <?= $this->Html->link(
+            '👀 Voir site',
             ['controller' => 'Plats', 'action' => 'index'],
             ['class' => 'gestion-tab'],
         ) ?>
